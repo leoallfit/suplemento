@@ -9,7 +9,8 @@
     "flavors": [],
     "nutrition": [],
     "desc": "",
-    "category": "proteinas"
+    "category": "proteinas",
+    "images": []
   },
   {
     "id": 22,
@@ -232,7 +233,7 @@
     "id": 5,
     "name": "Creatina Star",
     "brand": "Star Nutrition",
-    "price": 25000,
+    "price": 0,
     "shortdesc": "Creatina monohidrato pura · 60 porciones",
     "flavors": [
       "Sin sabor",
@@ -258,7 +259,7 @@
     "sizes": [
       "300g "
     ],
-    "original_price": 30000
+    "original_price": 0
   },
   {
     "id": 7,
