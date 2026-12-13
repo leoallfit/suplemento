@@ -106,7 +106,8 @@
     "desc": "Alta biodisponibilidad. Ideal para síntesis muscular y recuperación.",
     "category": "proteinas",
     "images": [],
-    "sizes": []
+    "sizes": [],
+    "archived": true
   },
   {
     "id": 4,
@@ -141,7 +142,8 @@
     "desc": "Fórmula de alto rendimiento para entrenamientos intensos. Activa a los 20 min.",
     "category": "preentreno",
     "images": [],
-    "sizes": []
+    "sizes": [],
+    "archived": true
   },
   {
     "id": 5,
