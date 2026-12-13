@@ -27,6 +27,7 @@
     "sizes": [
       "Pack"
     ],
-    "original_price": 97200
+    "original_price": 97200,
+    "archived": true
   }
 ]
