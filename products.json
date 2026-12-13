@@ -13,25 +13,6 @@
     "archived": true
   },
   {
-    "id": 3,
-    "name": "1 Creatina + 1 Prote star ",
-    "brand": "AllFit",
-    "price": 0,
-    "size": "Pack",
-    "shortdesc": "",
-    "flavors": [],
-    "nutrition": [],
-    "desc": "",
-    "category": "combos",
-    "combo_items": [
-      {
-        "product_id": 1,
-        "qty": 1
-      }
-    ],
-    "archived": true
-  },
-  {
     "id": 1,
     "name": "Creatina Star nutrition ",
     "brand": "AllFit",
