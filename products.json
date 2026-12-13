@@ -390,7 +390,8 @@
     "desc": "Ideal para personas con dificultad para subir de peso o en etapa de volumen.",
     "category": "volumen",
     "images": [],
-    "sizes": []
+    "sizes": [],
+    "archived": true
   },
   {
     "id": 13,
