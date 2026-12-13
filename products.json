@@ -196,37 +196,6 @@
     "archived": true
   },
   {
-    "id": 9,
-    "name": "Pre-Entreno V8",
-    "brand": "Núcleo",
-    "price": 28300,
-    "shortdesc": "Energía y bomba muscular Núcleo",
-    "flavors": [
-      "Sandía",
-      "Mango",
-      "Tropical"
-    ],
-    "nutrition": [
-      [
-        "Cafeína",
-        "180mg"
-      ],
-      [
-        "Beta-Alanina",
-        "3g"
-      ],
-      [
-        "Citrulina",
-        "4g"
-      ]
-    ],
-    "desc": "Pre-entreno completo para máximo rendimiento y concentración.",
-    "category": "preentreno",
-    "images": [],
-    "sizes": [],
-    "archived": true
-  },
-  {
     "id": 10,
     "name": "Creatina Núcleo Fit",
     "brand": "Núcleo",
