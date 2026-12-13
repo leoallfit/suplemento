@@ -171,45 +171,6 @@
     "archived": true
   },
   {
-    "id": 12,
-    "name": "Ganador de Peso",
-    "brand": "Star Nutrition",
-    "price": 28100,
-    "shortdesc": "Hipercalórico para ganar masa y peso",
-    "flavors": [
-      "Chocolate",
-      "Vainilla",
-      "Frutilla"
-    ],
-    "nutrition": [
-      [
-        "Proteínas",
-        "30g"
-      ],
-      [
-        "Carbohidratos",
-        "55g"
-      ],
-      [
-        "Grasas",
-        "3g"
-      ],
-      [
-        "Calorías",
-        "370kcal"
-      ],
-      [
-        "Porciones",
-        "15"
-      ]
-    ],
-    "desc": "Ideal para personas con dificultad para subir de peso o en etapa de volumen.",
-    "category": "volumen",
-    "images": [],
-    "sizes": [],
-    "archived": true
-  },
-  {
     "id": 13,
     "name": "Shaker Everlast",
     "brand": "Everlast",
