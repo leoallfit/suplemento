@@ -1,45 +1,5 @@
 [
   {
-    "id": 1,
-    "name": "Proteína Hoch",
-    "brand": "Hoch",
-    "price": 45800,
-    "shortdesc": "Whey de alta calidad · 25g proteína",
-    "flavors": [
-      "Chocolate",
-      "Vainilla",
-      "Frutilla",
-      "Dulce de leche"
-    ],
-    "nutrition": [
-      [
-        "Proteínas",
-        "25g"
-      ],
-      [
-        "Carbohidratos",
-        "3g"
-      ],
-      [
-        "Grasas",
-        "1.5g"
-      ],
-      [
-        "Calorías",
-        "125kcal"
-      ],
-      [
-        "Porciones",
-        "30"
-      ]
-    ],
-    "desc": "Ideal para recuperación muscular post-entreno y aumento de masa magra.",
-    "category": "proteinas",
-    "images": [],
-    "sizes": [],
-    "archived": true
-  },
-  {
     "id": 2,
     "name": "Multivitamínico Star",
     "brand": "Star Nutrition",
