@@ -1,5 +1,17 @@
 [
   {
+    "id": 4,
+    "name": "Nuevo producto",
+    "brand": "AllFit",
+    "price": 0,
+    "sizes": [],
+    "shortdesc": "",
+    "flavors": [],
+    "nutrition": [],
+    "desc": "",
+    "category": "proteinas"
+  },
+  {
     "id": 3,
     "name": "1 Creatina + 1 Prote star ",
     "brand": "AllFit",
