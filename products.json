@@ -10,7 +10,8 @@
     "nutrition": [],
     "desc": "",
     "category": "proteinas",
-    "images": []
+    "images": [],
+    "archived": true
   },
   {
     "id": 22,
@@ -36,7 +37,8 @@
     "sizes": [
       "Pack"
     ],
-    "original_price": 65320
+    "original_price": 65320,
+    "archived": true
   },
   {
     "id": 21,
@@ -62,7 +64,8 @@
     "sizes": [
       "Pack"
     ],
-    "original_price": 64820
+    "original_price": 64820,
+    "archived": true
   },
   {
     "id": 20,
@@ -169,7 +172,8 @@
     "sizes": [
       "1kg "
     ],
-    "original_price": 59000
+    "original_price": 59000,
+    "archived": true
   },
   {
     "id": 2,
