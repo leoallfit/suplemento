@@ -1,5 +1,17 @@
 [
   {
+    "id": 23,
+    "name": "Nuevo producto",
+    "brand": "AllFit",
+    "price": 0,
+    "sizes": [],
+    "shortdesc": "",
+    "flavors": [],
+    "nutrition": [],
+    "desc": "",
+    "category": "proteinas"
+  },
+  {
     "id": 22,
     "name": "Creatina Star nutrition 300g ",
     "brand": "Star Nutrition",
