@@ -10,7 +10,7 @@
     "nutrition": [],
     "desc": "",
     "category": "proteinas",
-    "archived": true
+    "archived": false
   },
   {
     "id": 3,
@@ -48,7 +48,7 @@
         "qty": 2
       }
     ],
-    "archived": true
+    "archived": false
   },
   {
     "id": 1,
