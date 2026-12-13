@@ -168,7 +168,8 @@
     "desc": "Aumenta fuerza potencia y recuperación. La más estudiada del mercado.",
     "category": "creatinas",
     "images": [],
-    "sizes": []
+    "sizes": [],
+    "archived": true
   },
   {
     "id": 6,
@@ -197,7 +198,8 @@
     "desc": "Acelera el metabolismo y potencia la oxidación de grasas como fuente de energía.",
     "category": "quemadores",
     "images": [],
-    "sizes": []
+    "sizes": [],
+    "archived": true
   },
   {
     "id": 7,
