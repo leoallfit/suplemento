@@ -1441,6 +1441,11 @@
   }
 
   /* Product editor */
+  details.acc>summary{list-style:none;cursor:pointer;user-select:none}
+  details.acc>summary::-webkit-details-marker{display:none}
+  details.acc>summary h2::before{content:"▸";display:inline-block;margin-right:10px;color:var(--accent,#c8ff2e);transition:transform .2s}
+  details.acc[open]>summary h2::before{transform:rotate(90deg)}
+  details.acc[open]>summary{margin-bottom:18px}
   .editor-toolbar {
     display: flex;
     justify-content: space-between;
@@ -2528,11 +2533,11 @@
     </div>
 
     <!-- Google Sheets -->
-    <div class="admin-section" style="padding:24px;">
-      <div class="editor-toolbar">
+    <details class="admin-section acc" style="padding:24px;">
+      <summary class="editor-toolbar">
         <h2>Precios desde Google Sheets</h2>
         <span class="sync-status sync-idle" id="sheets-sync-status">Sin configurar</span>
-      </div>
+      </summary>
       <p style="color:#888;font-size:13px;margin-bottom:20px;">
         Gestion&#225; los precios desde una planilla. Cada vez que alguien abre la p&#225;gina los precios se actualizan autom&#225;ticamente desde tu Google Sheet.
       </p>
@@ -2645,7 +2650,7 @@
           <div id="sheets-diag" style="display:none;margin-top:14px;"></div>
         </div>
       </div>
-    </div>
+    </details>
 
     <!-- Category covers -->
     <div class="admin-section" style="padding:24px;">
