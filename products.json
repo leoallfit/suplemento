@@ -496,7 +496,8 @@
     "desc": "Máxima absorción. Ideal para recuperación nocturna y calidad del sueño.",
     "category": "recuperacion",
     "images": [],
-    "sizes": []
+    "sizes": [],
+    "archived": true
   },
   {
     "id": 17,
