@@ -1,36 +1,5 @@
 [
   {
-    "id": 2,
-    "name": "Multivitamínico Star",
-    "brand": "Star Nutrition",
-    "price": 21000,
-    "shortdesc": "Vitaminas y minerales esenciales",
-    "flavors": [],
-    "nutrition": [
-      [
-        "Vitamina C",
-        "1000mg"
-      ],
-      [
-        "Vitamina D",
-        "1000UI"
-      ],
-      [
-        "Zinc",
-        "10mg"
-      ],
-      [
-        "Hierro",
-        "18mg"
-      ]
-    ],
-    "desc": "Cubre los requerimientos diarios de micronutrientes para rendimiento óptimo.",
-    "category": "vitaminas",
-    "images": [],
-    "sizes": [],
-    "archived": true
-  },
-  {
     "id": 3,
     "name": "Proteína Núcleo",
     "brand": "Núcleo",
