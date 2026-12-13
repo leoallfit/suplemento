@@ -171,55 +171,6 @@
     "archived": true
   },
   {
-    "id": 15,
-    "name": "Citrato Magnesio Caps",
-    "brand": "Star Nutrition",
-    "price": 17250,
-    "shortdesc": "Magnesio en cápsulas · 60 porciones",
-    "flavors": [],
-    "nutrition": [
-      [
-        "Magnesio",
-        "300mg"
-      ],
-      [
-        "Porciones",
-        "60"
-      ]
-    ],
-    "desc": "Mejora calidad del sueño reduce calambres y apoya la función muscular.",
-    "category": "recuperacion",
-    "images": [],
-    "sizes": [],
-    "archived": true
-  },
-  {
-    "id": 16,
-    "name": "Citrato Magnesio Polvo",
-    "brand": "Star Nutrition",
-    "price": 26990,
-    "shortdesc": "Magnesio en polvo de alta absorción",
-    "flavors": [
-      "Sin sabor",
-      "Limón"
-    ],
-    "nutrition": [
-      [
-        "Magnesio",
-        "350mg"
-      ],
-      [
-        "Porciones",
-        "30"
-      ]
-    ],
-    "desc": "Máxima absorción. Ideal para recuperación nocturna y calidad del sueño.",
-    "category": "recuperacion",
-    "images": [],
-    "sizes": [],
-    "archived": true
-  },
-  {
     "id": 17,
     "name": "Omega 3",
     "brand": "Star Nutrition",
