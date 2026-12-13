@@ -1445,7 +1445,7 @@
   details.acc>summary::-webkit-details-marker{display:none}
   details.acc>summary h2::before{content:"▸";display:inline-block;margin-right:10px;color:var(--accent,#c8ff2e);transition:transform .2s}
   details.acc[open]>summary h2::before{transform:rotate(90deg)}
-  details.acc[open]>summary{margin-bottom:18px}
+  details.acc:not([open])>summary{margin-bottom:0}
   .editor-toolbar {
     display: flex;
     justify-content: space-between;
@@ -2459,11 +2459,11 @@
   <div class="admin-body">
 
     <!-- MODO MANTENIMIENTO -->
-    <div class="admin-section" style="padding:24px;">
-      <div class="editor-toolbar">
+    <details class="admin-section acc" style="padding:24px;">
+      <summary class="editor-toolbar">
         <h2>Modo Mantenimiento</h2>
         <span id="maint-status-badge" style="font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;background:#1a1a1a;color:#666;">● Desactivado</span>
-      </div>
+      </summary>
       <p style="color:#888;font-size:13px;margin-bottom:18px;">
         Cuando est&#225; activo, los visitantes ven un cartel de mantenimiento en lugar de la tienda. Vos seguís viendo todo normal desde acá.
       </p>
@@ -2471,13 +2471,13 @@
         <button id="maint-toggle-btn" class="btn" onclick="toggleMaintenance()" style="min-width:200px;">🔧 Activar mantenimiento</button>
         <span style="font-size:12px;color:#555;">Los cambios se guardan en GitHub y aplican a todos los visitantes al instante.</span>
       </div>
-    </div>
+    </details>
 
-    <div class="admin-section" style="padding:24px;">
-      <div class="editor-toolbar">
+    <details class="admin-section acc" style="padding:24px;">
+      <summary class="editor-toolbar">
         <h2>Conexión GitHub</h2>
         <span class="sync-status sync-idle" id="sync-status">No conectado</span>
-      </div>
+      </summary>
       <p style="color:#888; font-size:13px; margin-bottom:14px;">
         Conectá tu cuenta para que los cambios se guarden en el repo y se vean en todos los dispositivos.
         <a href="#" onclick="openTokenHelp();return false;" style="color:#0066ff;">¿Cómo genero el token?</a>
@@ -2497,40 +2497,40 @@
         </div>
       </div>
       <div id="gh-error" style="display:none; margin-top:14px; padding:12px 14px; background:rgba(255,71,87,0.1); border:1px solid rgba(255,71,87,0.4); color:#ff8a95; font-size:13px;"></div>
-    </div>
+    </details>
 
-    <div class="admin-section" style="padding:24px;">
-      <div class="editor-toolbar">
+    <details class="admin-section acc" open style="padding:24px;">
+      <summary class="editor-toolbar">
         <h2>Editor de Productos</h2>
         <div style="display:flex;gap:10px;">
           <button class="btn" style="background:transparent;border:2px solid #2a2a2a;color:#ccc;" onclick="resetProducts()">Restaurar</button>
           <button class="btn" onclick="addNewProduct()">+ Nuevo</button>
         </div>
-      </div>
+      </summary>
       <div class="editor-grid" id="editor-grid"></div>
-    </div>
+    </details>
 
     <!-- Archivados -->
-    <div class="admin-section" id="archived-section" style="padding:24px;display:none;">
-      <div class="editor-toolbar">
+    <details class="admin-section acc" id="archived-section" style="padding:24px;display:none;">
+      <summary class="editor-toolbar">
         <h2>Archivados (<span id="archived-count">0</span>)</h2>
-      </div>
+      </summary>
       <p style="color:#888;font-size:13px;margin-bottom:12px;">
         Estos productos no se muestran en la tienda. Pod&#233;s restaurarlos o eliminarlos definitivamente.
       </p>
       <div id="archived-grid"></div>
-    </div>
+    </details>
 
-    <div class="admin-section" style="padding:24px;">
-      <div class="editor-toolbar">
+    <details class="admin-section acc" style="padding:24px;">
+      <summary class="editor-toolbar">
         <h2>Combos</h2>
         <button class="btn" onclick="addNewCombo()">+ Nuevo Combo</button>
-      </div>
+      </summary>
       <p style="color:#888;font-size:13px;margin-bottom:14px;">
         Los combos son packs de varios productos a un precio especial. Aparecen en el menú "Combos".
       </p>
       <div class="combos-list" id="combos-editor"></div>
-    </div>
+    </details>
 
     <!-- Google Sheets -->
     <details class="admin-section acc" style="padding:24px;">
@@ -2653,25 +2653,25 @@
     </details>
 
     <!-- Category covers -->
-    <div class="admin-section" style="padding:24px;">
-      <div class="editor-toolbar">
+    <details class="admin-section acc" style="padding:24px;">
+      <summary class="editor-toolbar">
         <h2>Portadas de Categorías</h2>
-      </div>
+      </summary>
       <p style="color:#888;font-size:13px;margin-bottom:16px;">
         Subí una foto para cada categoría. Se muestra de fondo en la sección de inicio. Recomendado: imagen horizontal, máx 400KB.
       </p>
       <div id="cat-covers-editor"></div>
-    </div>
+    </details>
 
-    <div class="admin-section" style="padding:24px;">
-      <div class="editor-toolbar">
+    <details class="admin-section acc" style="padding:24px;">
+      <summary class="editor-toolbar">
         <h2>Logos de Marcas</h2>
-      </div>
+      </summary>
       <p style="color:#888;font-size:13px;margin-bottom:14px;">
         Subí una imagen para cada marca. Aparecerá en el carrusel de la home.
       </p>
       <div class="brands-grid" id="brands-editor"></div>
-    </div>
+    </details>
 
   </div>
 </div>
@@ -3294,6 +3294,12 @@
     el.onmouseleave = start;
     start();
   }
+
+  // Botones dentro de una cabecera desplegable (ej. "+ Nuevo Combo"): abren la sección
+  document.addEventListener('click', e => {
+    const b = e.target.closest('details.acc > summary button');
+    if (b) b.closest('details').open = true;
+  });
 
   // ---------- Toast ----------
   function toast(msg, type) {
