@@ -171,64 +171,6 @@
     "archived": true
   },
   {
-    "id": 13,
-    "name": "Shaker Everlast",
-    "brand": "Everlast",
-    "price": 12900,
-    "shortdesc": "700ml · compartimiento · libre de BPA",
-    "flavors": [],
-    "nutrition": [
-      [
-        "Capacidad",
-        "700ml"
-      ],
-      [
-        "Material",
-        "Libre de BPA"
-      ],
-      [
-        "Compartimiento",
-        "Incluye"
-      ]
-    ],
-    "desc": "Shaker resistente con compartimiento para guardar suplementos o snacks.",
-    "category": "accesorios",
-    "images": [],
-    "sizes": [],
-    "archived": true
-  },
-  {
-    "id": 14,
-    "name": "Colágeno Núcleo Fit",
-    "brand": "Núcleo",
-    "price": 22650,
-    "shortdesc": "Colágeno para articulaciones y piel",
-    "flavors": [
-      "Naranja",
-      "Limón",
-      "Sin sabor"
-    ],
-    "nutrition": [
-      [
-        "Colágeno",
-        "10g"
-      ],
-      [
-        "Vitamina C",
-        "50mg"
-      ],
-      [
-        "Porciones",
-        "30"
-      ]
-    ],
-    "desc": "Fórmula para recuperación articular y cuidado de piel y tejidos.",
-    "category": "recuperacion",
-    "images": [],
-    "sizes": [],
-    "archived": true
-  },
-  {
     "id": 15,
     "name": "Citrato Magnesio Caps",
     "brand": "Star Nutrition",
