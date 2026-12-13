@@ -1,44 +1,5 @@
 [
   {
-    "id": 3,
-    "name": "Proteína Núcleo",
-    "brand": "Núcleo",
-    "price": 32100,
-    "shortdesc": "Whey con excelente perfil aminoacídico",
-    "flavors": [
-      "Chocolate",
-      "Vainilla",
-      "Cookies"
-    ],
-    "nutrition": [
-      [
-        "Proteínas",
-        "24g"
-      ],
-      [
-        "Carbohidratos",
-        "4g"
-      ],
-      [
-        "Grasas",
-        "2g"
-      ],
-      [
-        "Calorías",
-        "130kcal"
-      ],
-      [
-        "Porciones",
-        "28"
-      ]
-    ],
-    "desc": "Alta biodisponibilidad. Ideal para síntesis muscular y recuperación.",
-    "category": "proteinas",
-    "images": [],
-    "sizes": [],
-    "archived": true
-  },
-  {
     "id": 4,
     "name": "Pre-Entreno V8",
     "brand": "Star Nutrition",
@@ -96,36 +57,6 @@
     ],
     "desc": "Aumenta fuerza potencia y recuperación. La más estudiada del mercado.",
     "category": "creatinas",
-    "images": [],
-    "sizes": [],
-    "archived": true
-  },
-  {
-    "id": 6,
-    "name": "Thermogenix",
-    "brand": "Star Nutrition",
-    "price": 26700,
-    "shortdesc": "Quemador para pérdida de grasa",
-    "flavors": [
-      "Tropical",
-      "Limón"
-    ],
-    "nutrition": [
-      [
-        "Cafeína",
-        "200mg"
-      ],
-      [
-        "L-Carnitina",
-        "500mg"
-      ],
-      [
-        "Té verde",
-        "300mg"
-      ]
-    ],
-    "desc": "Acelera el metabolismo y potencia la oxidación de grasas como fuente de energía.",
-    "category": "quemadores",
     "images": [],
     "sizes": [],
     "archived": true
