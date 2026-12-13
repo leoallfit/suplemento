@@ -1,5 +1,18 @@
 [
   {
+    "id": 2,
+    "name": "Nuevo Combo",
+    "brand": "AllFit",
+    "price": 0,
+    "size": "Pack",
+    "shortdesc": "",
+    "flavors": [],
+    "nutrition": [],
+    "desc": "",
+    "category": "combos",
+    "combo_items": []
+  },
+  {
     "id": 1,
     "name": "Nuevo producto",
     "brand": "AllFit",
