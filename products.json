@@ -32,25 +32,6 @@
     "archived": true
   },
   {
-    "id": 2,
-    "name": "2 Creatinas star 300g ",
-    "brand": "AllFit",
-    "price": 48000,
-    "size": "Pack",
-    "shortdesc": "",
-    "flavors": [],
-    "nutrition": [],
-    "desc": "",
-    "category": "combos",
-    "combo_items": [
-      {
-        "product_id": 1,
-        "qty": 2
-      }
-    ],
-    "archived": true
-  },
-  {
     "id": 1,
     "name": "Creatina Star nutrition ",
     "brand": "AllFit",
