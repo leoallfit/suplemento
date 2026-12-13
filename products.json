@@ -238,7 +238,8 @@
     "desc": "Proteína de alta calidad. Ideal para ganancia muscular y recuperación.",
     "category": "proteinas",
     "images": [],
-    "sizes": []
+    "sizes": [],
+    "archived": true
   },
   {
     "id": 8,
@@ -262,7 +263,8 @@
     "desc": "Micronizada para mayor absorción. Aumenta rendimiento en ejercicio de alta intensidad.",
     "category": "creatinas",
     "images": [],
-    "sizes": []
+    "sizes": [],
+    "archived": true
   },
   {
     "id": 9,
@@ -292,7 +294,8 @@
     "desc": "Pre-entreno completo para máximo rendimiento y concentración.",
     "category": "preentreno",
     "images": [],
-    "sizes": []
+    "sizes": [],
+    "archived": true
   },
   {
     "id": 10,
