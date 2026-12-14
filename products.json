@@ -59,7 +59,9 @@
     "name": "Creatina Star nutrition 300g",
     "brand": "Star Nutrition",
     "price": 0,
-    "sizes": [],
+    "sizes": [
+      "300grs"
+    ],
     "shortdesc": "",
     "flavors": [],
     "nutrition": [],
