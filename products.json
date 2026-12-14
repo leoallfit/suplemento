@@ -6,7 +6,10 @@
     "price": 0,
     "sizes": [],
     "shortdesc": "",
-    "flavors": [],
+    "flavors": [
+      "CHOCOLATE",
+      "VAINILLA"
+    ],
     "nutrition": [],
     "desc": "",
     "category": "volumen"
