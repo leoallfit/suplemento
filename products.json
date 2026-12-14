@@ -1,10 +1,12 @@
 [
   {
     "id": 21,
-    "name": "Nuevo producto",
-    "brand": "AllFit",
+    "name": "LIPO GOLD 60 Caps ",
+    "brand": "",
     "price": 0,
-    "sizes": [],
+    "sizes": [
+      "60 capsulas"
+    ],
     "shortdesc": "",
     "flavors": [],
     "nutrition": [],
