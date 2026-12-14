@@ -1,10 +1,12 @@
 [
   {
     "id": 24,
-    "name": "Nuevo producto",
-    "brand": "AllFit",
+    "name": "L-GLUTAMINE 150GR",
+    "brand": "Star Nutrition",
     "price": 0,
-    "sizes": [],
+    "sizes": [
+      "150GRS"
+    ],
     "shortdesc": "",
     "flavors": [],
     "nutrition": [],
