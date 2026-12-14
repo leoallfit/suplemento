@@ -4,9 +4,13 @@
     "name": "Whey protein platinum ",
     "brand": "Star Nutrition",
     "price": 0,
-    "sizes": [],
+    "sizes": [
+      "2lbs"
+    ],
     "shortdesc": "",
-    "flavors": [],
+    "flavors": [
+      "Chocolate"
+    ],
     "nutrition": [],
     "desc": "",
     "category": "proteinas"
