@@ -1,5 +1,17 @@
 [
   {
+    "id": 13,
+    "name": "Nuevo producto",
+    "brand": "AllFit",
+    "price": 0,
+    "sizes": [],
+    "shortdesc": "",
+    "flavors": [],
+    "nutrition": [],
+    "desc": "",
+    "category": "proteinas"
+  },
+  {
     "id": 12,
     "name": "ISO GOLD PROTEIN 2LBS ",
     "brand": "",
