@@ -8,7 +8,9 @@
       "1.5KG"
     ],
     "shortdesc": "",
-    "flavors": [],
+    "flavors": [
+      "CHOCOLATE"
+    ],
     "nutrition": [],
     "desc": "",
     "category": "volumen"
