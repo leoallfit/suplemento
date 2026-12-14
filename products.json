@@ -1,5 +1,17 @@
 [
   {
+    "id": 3,
+    "name": "Nuevo producto",
+    "brand": "AllFit",
+    "price": 0,
+    "sizes": [],
+    "shortdesc": "",
+    "flavors": [],
+    "nutrition": [],
+    "desc": "",
+    "category": "proteinas"
+  },
+  {
     "id": 2,
     "name": "Proteina Star 2lbs",
     "brand": "Star Nutrition",
