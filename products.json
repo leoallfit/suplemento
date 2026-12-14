@@ -1,17 +1,5 @@
 [
   {
-    "id": 18,
-    "name": "Nuevo producto",
-    "brand": "AllFit",
-    "price": 0,
-    "sizes": [],
-    "shortdesc": "",
-    "flavors": [],
-    "nutrition": [],
-    "desc": "",
-    "category": "proteinas"
-  },
-  {
     "id": 17,
     "name": "Mutant MASS ",
     "brand": "Star Nutrition",
