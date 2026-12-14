@@ -4,11 +4,13 @@
     "name": "BCAA 2000 X120 CAPS ",
     "brand": "AllFit",
     "price": 0,
-    "sizes": [],
+    "sizes": [
+      "120CAPS"
+    ],
     "shortdesc": "",
     "flavors": [],
     "nutrition": [],
-    "desc": "",
+    "desc": "BCAA 2000 Star Nutrition combina aminoácidos esenciales de cadena ramificada: L-Leucina, L-Isoleucina y L-Valina, junto con Vitaminas B6, B12 y C.\n\nLos BCAA participan en procesos relacionados con la recuperación muscular y son ampliamente utilizados por deportistas para acompañar entrenamientos intensos.\n\nIdeal para quienes buscan mejorar el rendimiento físico y acompañar la preservación de masa muscular.",
     "category": "proteinas"
   },
   {
