@@ -1,5 +1,17 @@
 [
   {
+    "id": 21,
+    "name": "Nuevo producto",
+    "brand": "AllFit",
+    "price": 0,
+    "sizes": [],
+    "shortdesc": "",
+    "flavors": [],
+    "nutrition": [],
+    "desc": "",
+    "category": "proteinas"
+  },
+  {
     "id": 20,
     "name": "L-CARNITINA STAR ",
     "brand": "Star Nutrition",
