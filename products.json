@@ -1,5 +1,17 @@
 [
   {
+    "id": 19,
+    "name": "Nuevo producto",
+    "brand": "AllFit",
+    "price": 0,
+    "sizes": [],
+    "shortdesc": "",
+    "flavors": [],
+    "nutrition": [],
+    "desc": "",
+    "category": "proteinas"
+  },
+  {
     "id": 18,
     "name": "whey ripped 2lbs - gold ",
     "brand": "",
