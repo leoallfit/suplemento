@@ -1,10 +1,12 @@
 [
   {
     "id": 19,
-    "name": "",
+    "name": "RIPPED V8 - 60 CPAS ",
     "brand": "Star Nutrition",
     "price": 0,
-    "sizes": [],
+    "sizes": [
+      "60 CAPSULAS"
+    ],
     "shortdesc": "",
     "flavors": [],
     "nutrition": [],
