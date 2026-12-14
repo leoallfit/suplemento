@@ -4,12 +4,14 @@
     "name": "Mutant MASS ",
     "brand": "Star Nutrition",
     "price": 0,
-    "sizes": [],
+    "sizes": [
+      "1.5KG"
+    ],
     "shortdesc": "",
     "flavors": [],
     "nutrition": [],
     "desc": "",
-    "category": "proteinas"
+    "category": "volumen"
   },
   {
     "id": 16,
