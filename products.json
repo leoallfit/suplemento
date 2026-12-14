@@ -16,7 +16,9 @@
     "name": "Citrato de magnesio ",
     "brand": "Star Nutrition",
     "price": 0,
-    "sizes": [],
+    "sizes": [
+      "60 caps"
+    ],
     "shortdesc": "",
     "flavors": [],
     "nutrition": [],
