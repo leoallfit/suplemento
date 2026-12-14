@@ -1,5 +1,17 @@
 [
   {
+    "id": 12,
+    "name": "Nuevo producto",
+    "brand": "AllFit",
+    "price": 0,
+    "sizes": [],
+    "shortdesc": "",
+    "flavors": [],
+    "nutrition": [],
+    "desc": "",
+    "category": "proteinas"
+  },
+  {
     "id": 11,
     "name": "Whey protein gold 2lbs ",
     "brand": "",
