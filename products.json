@@ -1,9 +1,21 @@
 [
   {
+    "id": 9,
+    "name": "Nuevo producto",
+    "brand": "AllFit",
+    "price": 0,
+    "sizes": [],
+    "shortdesc": "",
+    "flavors": [],
+    "nutrition": [],
+    "desc": "",
+    "category": "proteinas"
+  },
+  {
     "id": 8,
     "name": "Creatina Gold 300g ",
     "brand": "",
-    "price": 0,
+    "price": 23900,
     "sizes": [
       "300grs"
     ],
@@ -21,7 +33,7 @@
     "id": 7,
     "name": "Multivitamínico STAR ",
     "brand": "Star Nutrition",
-    "price": 0,
+    "price": 24500,
     "sizes": [],
     "shortdesc": "",
     "flavors": [],
@@ -38,7 +50,7 @@
     "id": 6,
     "name": "Creatina Star 150grs ",
     "brand": "Star Nutrition",
-    "price": 0,
+    "price": 18200,
     "sizes": [
       "150grs"
     ],
@@ -56,7 +68,7 @@
     "id": 5,
     "name": "Citrato de magnesio ",
     "brand": "Star Nutrition",
-    "price": 0,
+    "price": 15200,
     "sizes": [
       "60 caps"
     ],
@@ -76,7 +88,7 @@
     "id": 4,
     "name": "Proteina Platinum Star 3kg ",
     "brand": "Star Nutrition",
-    "price": 0,
+    "price": 311000,
     "sizes": [
       "3 kg"
     ],
@@ -94,7 +106,7 @@
     "id": 3,
     "name": "Creatina Star 1k",
     "brand": "Star Nutrition",
-    "price": 0,
+    "price": 77000,
     "sizes": [
       "300g"
     ],
@@ -112,7 +124,7 @@
     "id": 2,
     "name": "Proteina Star 2lbs",
     "brand": "Star Nutrition",
-    "price": 0,
+    "price": 85500,
     "sizes": [
       "2lbs"
     ],
@@ -131,7 +143,7 @@
     "id": 1,
     "name": "Creatina Star nutrition 300g",
     "brand": "Star Nutrition",
-    "price": 0,
+    "price": 25000,
     "sizes": [
       "300grs"
     ],
