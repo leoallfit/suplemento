@@ -1,10 +1,12 @@
 [
   {
     "id": 10,
-    "name": "Nuevo producto",
+    "name": "Whey PROTEIN Gold 5lbs",
     "brand": "AllFit",
     "price": 0,
-    "sizes": [],
+    "sizes": [
+      "5lbs"
+    ],
     "shortdesc": "",
     "flavors": [],
     "nutrition": [],
