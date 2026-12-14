@@ -4,7 +4,9 @@
     "name": "PRE ENTRENO STAR PUMP 3D ",
     "brand": "Star Nutrition",
     "price": 0,
-    "sizes": [],
+    "sizes": [
+      "315 grs"
+    ],
     "shortdesc": "",
     "flavors": [],
     "nutrition": [],
