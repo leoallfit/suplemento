@@ -4,9 +4,14 @@
     "name": "whey ripped 2lbs - gold ",
     "brand": "",
     "price": 0,
-    "sizes": [],
+    "sizes": [
+      "2lbs"
+    ],
     "shortdesc": "",
-    "flavors": [],
+    "flavors": [
+      "chocolate",
+      "vainilla"
+    ],
     "nutrition": [],
     "desc": "",
     "category": "proteinas"
