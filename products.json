@@ -8,7 +8,9 @@
       "5lbs"
     ],
     "shortdesc": "Proteina Premium ",
-    "flavors": [],
+    "flavors": [
+      "chocolate"
+    ],
     "nutrition": [],
     "desc": "Proteína premium diseñada para potenciar el desarrollo muscular, optimizar la recuperación y acompañar entrenamientos intensos con sabor y calidad superior.",
     "category": "proteinas",
