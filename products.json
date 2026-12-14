@@ -3,7 +3,7 @@
     "id": 13,
     "name": "Whey syntha 6 x5lbs bsn ",
     "brand": "",
-    "price": 0,
+    "price": 388000,
     "sizes": [
       "5lbs"
     ],
@@ -22,7 +22,7 @@
     "id": 12,
     "name": "ISO GOLD PROTEIN 2LBS ",
     "brand": "",
-    "price": 0,
+    "price": 116000,
     "sizes": [
       "2 lbs"
     ],
@@ -41,7 +41,7 @@
     "id": 11,
     "name": "Whey protein gold 2lbs ",
     "brand": "",
-    "price": 0,
+    "price": 90000,
     "sizes": [
       "2lbs"
     ],
@@ -60,12 +60,14 @@
     "id": 10,
     "name": "Whey PROTEIN Gold 5lbs",
     "brand": "",
-    "price": 0,
+    "price": 220000,
     "sizes": [
       "5lbs"
     ],
     "shortdesc": "",
-    "flavors": [],
+    "flavors": [
+      "Milk chocolat"
+    ],
     "nutrition": [],
     "desc": "Proteína premium con concentrado, aislado e hidrolizado de suero de leche para potenciar el desarrollo muscular, acelerar la recuperación y optimizar tu rendimiento físico. ",
     "category": "proteinas",
@@ -79,7 +81,7 @@
     "id": 9,
     "name": "Creatina Gold 1kg ",
     "brand": "",
-    "price": 0,
+    "price": 65000,
     "sizes": [
       "1kg"
     ],
