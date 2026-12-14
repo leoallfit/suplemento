@@ -216,7 +216,9 @@
       "2lbs"
     ],
     "shortdesc": "",
-    "flavors": [],
+    "flavors": [
+      "chocolate"
+    ],
     "nutrition": [],
     "desc": "Proteína premium elaborada con suero de leche de máxima pureza, diseñada para favorecer el desarrollo muscular, la recuperación y el rendimiento físico.",
     "category": "proteinas",
