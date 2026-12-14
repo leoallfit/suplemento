@@ -8,7 +8,9 @@
       "1,4 lbs"
     ],
     "shortdesc": "",
-    "flavors": [],
+    "flavors": [
+      "chocolate"
+    ],
     "nutrition": [],
     "desc": "",
     "category": "proteinas"
