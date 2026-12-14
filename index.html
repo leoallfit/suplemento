@@ -1441,6 +1441,9 @@
   }
 
   /* Product editor */
+  .badge-soldout{position:absolute;top:10px;left:10px;z-index:3;background:#ff4757;color:#fff;font-weight:800;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+  .product.soldout .product-image>*:not(.badge-soldout){opacity:.45;filter:grayscale(1)}
+  .product.soldout .add-cart,.btn.is-soldout{background:#2a2a2a!important;color:#888!important;border-color:#2a2a2a!important;cursor:not-allowed;box-shadow:none!important}
   details.acc>summary{list-style:none;cursor:pointer;user-select:none}
   details.acc>summary::-webkit-details-marker{display:none}
   details.acc>summary h2::before{content:"▸";display:inline-block;margin-right:10px;color:var(--accent,#c8ff2e);transition:transform .2s}
@@ -2403,7 +2406,7 @@
       <div class="modal-section-label">El combo incluye</div>
       <div id="pm-combo-items"></div>
     </div>
-    <button class="btn" style="margin-top:24px;width:100%;" onclick="addCurrentProductToCart()">+ Añadir al carrito</button>
+    <button class="btn" id="pm-add-btn" style="margin-top:24px;width:100%;" onclick="addCurrentProductToCart()">+ Añadir al carrito</button>
   </div>
 </div>
 
@@ -3232,8 +3235,9 @@
 
   function renderProducts() {
     const makeCard = p => `
-      <div class="product" data-id="${p.id}" data-category="${p.category}" data-name="${p.name}" onclick="openProduct(${p.id})">
+      <div class="product${p.soldout ? ' soldout' : ''}" data-id="${p.id}" data-category="${p.category}" data-name="${p.name}" onclick="openProduct(${p.id})">
         <div class="product-image" style="${p.image ? 'padding:0;overflow:hidden;' : ''}">
+          ${p.soldout ? '<span class="badge-soldout">Sin stock</span>' : ''}
           ${imgFor(p)}
           ${(()=>{ const sz=p.sizes&&p.sizes.length?p.sizes:p.size?[p.size]:[]; return sz.length?`<span class="product-size">${esc(sz[0])}${sz.length>1?' +':''}</span>`:''; })()}
         </div>
@@ -3246,7 +3250,7 @@
               ${p.original_price > 0 ? `<span class="product-old-price">${formatPrice(p.original_price)}</span>` : ''}
               <span class="product-price">${formatPrice(p.price)}</span>
             </div>
-            <button class="add-cart" onclick="event.stopPropagation();quickAdd(${p.id})">+ Añadir</button>
+            <button class="add-cart" ${p.soldout ? 'disabled' : ''} onclick="event.stopPropagation();quickAdd(${p.id})">${p.soldout ? 'Sin stock' : '+ Añadir'}</button>
           </div>
         </div>
       </div>`;
@@ -3334,6 +3338,7 @@
   function quickAdd(id) {
     const p = PRODUCTS.find(x => x.id === id);
     if (!p) return;
+    if (p.soldout) { toast('Producto sin stock', 'error'); return; }
     const needsFlavor = p.flavors && p.flavors.length > 1;
     const needsSize = p.sizes && p.sizes.length > 1;
     if (needsFlavor || needsSize) {
@@ -3352,6 +3357,7 @@
   function addProductToCart(id, flavor, size) {
     const p = PRODUCTS.find(x => x.id === id);
     if (!p) return;
+    if (p.soldout) { toast('Producto sin stock', 'error'); return; }
     const key = lineKeyOf(id, flavor, size);
     const existing = cart.find(i => i.key === key);
     if (existing) existing.qty++;
@@ -3737,6 +3743,8 @@
     initProductGallery(p);
     document.getElementById('pm-brand').textContent = p.brand;
     document.getElementById('pm-name').textContent = p.name;
+    const addBtn = document.getElementById('pm-add-btn');
+    if (addBtn) { addBtn.disabled = !!p.soldout; addBtn.classList.toggle('is-soldout', !!p.soldout); addBtn.textContent = p.soldout ? 'Sin stock' : '+ Añadir al carrito'; }
     document.getElementById('pm-price').textContent = formatPrice(p.price);
     const oldPriceEl = document.getElementById('pm-old-price');
     if (oldPriceEl) {
@@ -4513,6 +4521,7 @@
             ${CATEGORIES.map(c => `<option value="${c}" ${c === p.category ? 'selected' : ''}>${CAT_LABELS[c]}</option>`).join('')}
           </select>
           <div class="editor-actions">
+            <button class="editor-btn" style="${p.soldout ? 'background:#ff4757;border-color:#ff4757;' : 'background:transparent;border-color:#ff4757;color:#ff4757;'}color:${p.soldout ? '#fff' : '#ff4757'};" onclick="toggleSoldout(${p.id})">${p.soldout ? '✓ Sin stock (reponer)' : 'Sin stock'}</button>
             <button class="editor-btn" style="background:#b45309;border-color:#b45309;color:#fff;" onclick="archiveProduct(${p.id})">Archivar</button>
           </div>
         </div>
@@ -4658,6 +4667,15 @@
     renderProductEditor();
   }
 
+  function toggleSoldout(id) {
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p) return;
+    p.soldout = !p.soldout;
+    saveProducts();
+    renderProducts();
+    renderProductEditor();
+    toast(p.soldout ? 'Marcado sin stock' : 'Vuelve a estar en stock', 'success');
+  }
   function addFlavor(id, inputEl) {
     const vals = inputEl.value.split(',').map(v => v.trim()).filter(Boolean);
     if (!vals.length) return;
