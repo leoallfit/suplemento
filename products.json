@@ -1,5 +1,17 @@
 [
   {
+    "id": 4,
+    "name": "Nuevo producto",
+    "brand": "AllFit",
+    "price": 0,
+    "sizes": [],
+    "shortdesc": "",
+    "flavors": [],
+    "nutrition": [],
+    "desc": "",
+    "category": "proteinas"
+  },
+  {
     "id": 3,
     "name": "Creatina Star 1k",
     "brand": "Star Nutrition",
