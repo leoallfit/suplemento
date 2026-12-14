@@ -4496,6 +4496,17 @@
               ${(p.sizes||[]).map((s,i)=>`<span style="background:#1e1e1e;border:1px solid #333;padding:3px 8px;font-size:11px;border-radius:3px;display:inline-flex;align-items:center;gap:5px;">${esc(s)}<button onclick="removeSize(${p.id},${i})" style="background:none;border:none;color:#888;cursor:pointer;font-size:13px;line-height:1;padding:0;">&times;</button></span>`).join('')}
             </div>
           </div>
+          <div style="background:#111;border:1px solid #2a2a2a;padding:8px 10px;">
+            <div style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Sabores (varios separados por coma)</div>
+            <div style="display:flex;gap:6px;margin-bottom:6px;">
+              <input type="text" id="flinp-${p.id}" placeholder="Ej: Chocolate, Vainilla, Frutilla" style="flex:1;background:#1a1a1a;border:1px solid #2a2a2a;color:#fff;padding:6px 8px;font-size:12px;font-family:inherit;outline:none;"
+                onkeydown="if(event.key==='Enter'){addFlavor(${p.id},this);event.preventDefault();}">
+              <button class="editor-btn" onclick="addFlavor(${p.id},document.getElementById('flinp-${p.id}'))" style="flex-shrink:0;padding:6px 12px;">+</button>
+            </div>
+            <div id="fltags-${p.id}" style="display:flex;flex-wrap:wrap;gap:4px;">
+              ${(p.flavors||[]).map((f,i)=>`<span style="background:#1e1e1e;border:1px solid #333;padding:3px 8px;font-size:11px;border-radius:3px;display:inline-flex;align-items:center;gap:5px;">${esc(f)}<button onclick="removeFlavor(${p.id},${i})" style="background:none;border:none;color:#888;cursor:pointer;font-size:13px;line-height:1;padding:0;">&times;</button></span>`).join('')}
+            </div>
+          </div>
           <input type="text" value="${esc(p.shortdesc)}" placeholder="Descripción corta" onchange="updateProduct(${p.id}, 'shortdesc', this.value)">
           <textarea rows="3" placeholder="Descripción larga (se muestra en el desplegable)" onchange="updateProduct(${p.id}, 'desc', this.value)" style="background:#1a1a1a;border:1px solid #2a2a2a;color:#fff;padding:7px 10px;font-size:13px;font-family:inherit;outline:none;width:100%;resize:vertical;">${esc(p.desc)}</textarea>
           <select onchange="updateProduct(${p.id}, 'category', this.value)">
@@ -4643,6 +4654,30 @@
     const p = PRODUCTS.find(x => x.id === id);
     if (!p || !p.sizes) return;
     p.sizes.splice(idx, 1);
+    saveProducts();
+    renderProductEditor();
+  }
+
+  function addFlavor(id, inputEl) {
+    const vals = inputEl.value.split(',').map(v => v.trim()).filter(Boolean);
+    if (!vals.length) return;
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p) return;
+    if (!p.flavors) p.flavors = [];
+    let added = 0;
+    vals.forEach(v => {
+      if (!p.flavors.some(f => f.toLowerCase() === v.toLowerCase())) { p.flavors.push(v); added++; }
+    });
+    inputEl.value = '';
+    if (!added) { toast('Esos sabores ya existen', 'error'); return; }
+    saveProducts();
+    renderProductEditor();
+    toast(added === 1 ? 'Sabor añadido' : added + ' sabores añadidos', 'success');
+  }
+  function removeFlavor(id, idx) {
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p || !p.flavors) return;
+    p.flavors.splice(idx, 1);
     saveProducts();
     renderProductEditor();
   }
