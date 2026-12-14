@@ -1,5 +1,17 @@
 [
   {
+    "id": 10,
+    "name": "Nuevo producto",
+    "brand": "AllFit",
+    "price": 0,
+    "sizes": [],
+    "shortdesc": "",
+    "flavors": [],
+    "nutrition": [],
+    "desc": "",
+    "category": "proteinas"
+  },
+  {
     "id": 9,
     "name": "Creatina Gold 1kg ",
     "brand": "",
