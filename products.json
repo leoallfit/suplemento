@@ -1,5 +1,17 @@
 [
   {
+    "id": 16,
+    "name": "Nuevo producto",
+    "brand": "AllFit",
+    "price": 0,
+    "sizes": [],
+    "shortdesc": "",
+    "flavors": [],
+    "nutrition": [],
+    "desc": "",
+    "category": "proteinas"
+  },
+  {
     "id": 15,
     "name": "Whey protein platinum ",
     "brand": "Star Nutrition",
