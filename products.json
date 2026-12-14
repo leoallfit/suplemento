@@ -1,5 +1,17 @@
 [
   {
+    "id": 15,
+    "name": "Nuevo producto",
+    "brand": "AllFit",
+    "price": 0,
+    "sizes": [],
+    "shortdesc": "",
+    "flavors": [],
+    "nutrition": [],
+    "desc": "",
+    "category": "proteinas"
+  },
+  {
     "id": 14,
     "name": "SYNTHA 6- 1,4LB BSN ",
     "brand": "",
