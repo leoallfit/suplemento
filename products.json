@@ -1,5 +1,17 @@
 [
   {
+    "id": 14,
+    "name": "Nuevo producto",
+    "brand": "AllFit",
+    "price": 0,
+    "sizes": [],
+    "shortdesc": "",
+    "flavors": [],
+    "nutrition": [],
+    "desc": "",
+    "category": "proteinas"
+  },
+  {
     "id": 13,
     "name": "Whey syntha 6 x5lbs bsn ",
     "brand": "",
@@ -9,7 +21,8 @@
     ],
     "shortdesc": "Proteina Premium ",
     "flavors": [
-      "chocolate"
+      "chocolate",
+      "frutilla"
     ],
     "nutrition": [],
     "desc": "Proteína premium diseñada para potenciar el desarrollo muscular, optimizar la recuperación y acompañar entrenamientos intensos con sabor y calidad superior.",
