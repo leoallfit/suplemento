@@ -2,9 +2,11 @@
   {
     "id": 9,
     "name": "Creatina Gold 1kg ",
-    "brand": "AllFit",
+    "brand": "",
     "price": 0,
-    "sizes": [],
+    "sizes": [
+      "1kg"
+    ],
     "shortdesc": "",
     "flavors": [],
     "nutrition": [],
