@@ -1,5 +1,17 @@
 [
   {
+    "id": 6,
+    "name": "Nuevo producto",
+    "brand": "AllFit",
+    "price": 0,
+    "sizes": [],
+    "shortdesc": "",
+    "flavors": [],
+    "nutrition": [],
+    "desc": "",
+    "category": "proteinas"
+  },
+  {
     "id": 5,
     "name": "Citrato de magnesio ",
     "brand": "Star Nutrition",
