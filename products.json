@@ -4,7 +4,9 @@
     "name": "Creatina Stas 150grs ",
     "brand": "Star Nutrition",
     "price": 0,
-    "sizes": [],
+    "sizes": [
+      "150grs"
+    ],
     "shortdesc": "",
     "flavors": [],
     "nutrition": [],
