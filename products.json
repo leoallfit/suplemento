@@ -20,7 +20,9 @@
     "name": "Creatina Star 1k",
     "brand": "Star Nutrition",
     "price": 0,
-    "sizes": [],
+    "sizes": [
+      "300g"
+    ],
     "shortdesc": "",
     "flavors": [],
     "nutrition": [],
