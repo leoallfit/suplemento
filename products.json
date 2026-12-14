@@ -3,9 +3,11 @@
     "id": 20,
     "name": "L-CARNITINA STAR ",
     "brand": "Star Nutrition",
-    "price": 0,
-    "sizes": [],
-    "shortdesc": "burner ",
+    "price": 18400,
+    "sizes": [
+      "60"
+    ],
+    "shortdesc": "",
     "flavors": [],
     "nutrition": [],
     "desc": "Suplemento formulado para acompañar procesos de definición y rendimiento físico, favoreciendo el aprovechamiento de grasas como fuente de energía.",
@@ -40,7 +42,7 @@
     "id": 18,
     "name": "whey ripped 2lbs - gold ",
     "brand": "",
-    "price": 0,
+    "price": 105000,
     "sizes": [
       "2lbs"
     ],
@@ -62,7 +64,7 @@
     "id": 17,
     "name": "Mutant MASS ",
     "brand": "Star Nutrition",
-    "price": 0,
+    "price": 77000,
     "sizes": [
       "1.5KG"
     ],
@@ -84,7 +86,7 @@
     "id": 16,
     "name": "5LB GAINER GOLD ",
     "brand": "",
-    "price": 0,
+    "price": 88900,
     "sizes": [
       "5lbs"
     ],
@@ -106,7 +108,7 @@
     "id": 15,
     "name": "Whey protein platinum ",
     "brand": "Star Nutrition",
-    "price": 0,
+    "price": 103770,
     "sizes": [
       "2lbs"
     ],
@@ -128,7 +130,7 @@
     "id": 14,
     "name": "SYNTHA 6- 1,4LB BSN ",
     "brand": "",
-    "price": 0,
+    "price": 147000,
     "sizes": [
       "1,4 lbs"
     ],
