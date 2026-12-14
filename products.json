@@ -36,7 +36,9 @@
     "name": "Proteina Star 2lbs",
     "brand": "Star Nutrition",
     "price": 0,
-    "sizes": [],
+    "sizes": [
+      "2lbs"
+    ],
     "shortdesc": "",
     "flavors": [],
     "nutrition": [],
