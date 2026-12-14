@@ -1,5 +1,17 @@
 [
   {
+    "id": 27,
+    "name": "Nuevo producto",
+    "brand": "AllFit",
+    "price": 0,
+    "sizes": [],
+    "shortdesc": "",
+    "flavors": [],
+    "nutrition": [],
+    "desc": "",
+    "category": "proteinas"
+  },
+  {
     "id": 26,
     "name": "C4 ULTIMATE CELLUCOR STRAWBERRY ",
     "brand": "",
