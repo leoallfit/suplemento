@@ -1441,6 +1441,15 @@
   }
 
   /* Product editor */
+  .promo-bar{position:relative;background:var(--accent,#c8ff2e);color:#0c0e0d;height:38px;overflow:hidden;font-family:Barlow,sans-serif;font-weight:800;font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
+  .promo-bar .promo-item{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 44px;text-align:center;white-space:nowrap;opacity:0;transform:translateY(100%);transition:transform .5s ease,opacity .5s ease}
+  .promo-bar .promo-item.on{opacity:1;transform:none}
+  .promo-bar .promo-item.out{opacity:0;transform:translateY(-100%)}
+  .promo-bar .promo-nav{position:absolute;top:0;bottom:0;width:36px;border:0;background:transparent;color:#0c0e0d;font-size:20px;font-weight:900;cursor:pointer;z-index:2;opacity:.6}
+  .promo-bar .promo-nav:hover{opacity:1}
+  .promo-bar .promo-prev{left:0}.promo-bar .promo-next{right:0}
+  @media (max-width:480px){.promo-bar{font-size:11.5px;letter-spacing:1px}.promo-bar .promo-item{padding:0 34px}}
+  @media (prefers-reduced-motion:reduce){.promo-bar .promo-item{transition:none}}
   .badge-soldout{position:absolute;top:10px;left:10px;z-index:3;background:#ff4757;color:#fff;font-weight:800;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:5px 11px;border-radius:999px}
   .product.soldout .product-image>*:not(.badge-soldout){opacity:.45;filter:grayscale(1)}
   .product.soldout .add-cart,.btn.is-soldout{background:#2a2a2a!important;color:#888!important;border-color:#2a2a2a!important;cursor:not-allowed;box-shadow:none!important}
@@ -2066,6 +2075,14 @@
 <!-- Banner naranja para el admin cuando mantenimiento está activo -->
 <div id="maint-admin-banner">
   🔧 MODO MANTENIMIENTO ACTIVO — Los visitantes ven el cartel, vos ves la tienda normal. <button onclick="toggleMaintenance()" style="margin-left:12px;background:#000;color:#f97316;border:none;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer;">Desactivar</button>
+</div>
+
+<div class="promo-bar" id="promo-bar" aria-label="Promociones">
+  <button class="promo-nav promo-prev" type="button" aria-label="Anterior">&#8249;</button>
+  <div class="promo-item on">&#127991;&#65039; Promos en combos</div>
+  <div class="promo-item">&#128184; Descuentos especiales</div>
+  <div class="promo-item">&#128666; Env&iacute;o gratis</div>
+  <button class="promo-nav promo-next" type="button" aria-label="Siguiente">&#8250;</button>
 </div>
 
 <header>
@@ -3304,6 +3321,33 @@
     const b = e.target.closest('details.acc > summary button');
     if (b) b.closest('details').open = true;
   });
+
+  // ---------- Barra de promos (mini carrusel superior) ----------
+  (function initPromoBar() {
+    const bar = document.getElementById('promo-bar');
+    if (!bar) return;
+    const items = [...bar.querySelectorAll('.promo-item')];
+    let cur = 0, timer = null;
+    const go = n => {
+      const next = (n + items.length) % items.length;
+      if (next === cur) return;
+      items[cur].classList.remove('on'); items[cur].classList.add('out');
+      const leaving = items[cur];
+      setTimeout(() => leaving.classList.remove('out'), 500);
+      items[next].classList.add('on');
+      cur = next;
+    };
+    const start = () => {
+      clearInterval(timer);
+      if (items.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      timer = setInterval(() => go(cur + 1), 3500);
+    };
+    bar.querySelector('.promo-prev').addEventListener('click', () => { go(cur - 1); start(); });
+    bar.querySelector('.promo-next').addEventListener('click', () => { go(cur + 1); start(); });
+    bar.addEventListener('mouseenter', () => clearInterval(timer));
+    bar.addEventListener('mouseleave', start);
+    start();
+  })();
 
   // ---------- Toast ----------
   function toast(msg, type) {
