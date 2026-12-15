@@ -3,7 +3,7 @@
     "id": 27,
     "name": "PRE ENTRENO STAR PUMP 3D ",
     "brand": "Star Nutrition",
-    "price": 0,
+    "price": 47600,
     "sizes": [
       "315 grs"
     ],
@@ -24,7 +24,7 @@
     "id": 26,
     "name": "C4 ULTIMATE CELLUCOR STRAWBERRY ",
     "brand": "",
-    "price": 0,
+    "price": 90000,
     "sizes": [
       "470G"
     ],
@@ -42,7 +42,7 @@
     "id": 25,
     "name": "C4 CELLUCOR ",
     "brand": "",
-    "price": 0,
+    "price": 104000,
     "sizes": [
       "470G"
     ],
@@ -64,7 +64,7 @@
     "id": 24,
     "name": "L-GLUTAMINE 150GR",
     "brand": "Star Nutrition",
-    "price": 0,
+    "price": 23000,
     "sizes": [
       "150GRS"
     ],
@@ -83,7 +83,7 @@
     "id": 23,
     "name": "BCAA 2000 X120 CAPS ",
     "brand": "AllFit",
-    "price": 0,
+    "price": 22000,
     "sizes": [
       "120CAPS"
     ],
@@ -102,7 +102,7 @@
     "id": 22,
     "name": "L-GLUTAMINE 300GR",
     "brand": "Star Nutrition",
-    "price": 0,
+    "price": 37210,
     "sizes": [
       "300grs"
     ],
@@ -121,7 +121,7 @@
     "id": 21,
     "name": "LIPO GOLD 60 Caps ",
     "brand": "",
-    "price": 0,
+    "price": 22430,
     "sizes": [
       "60 capsulas"
     ],
@@ -160,7 +160,7 @@
     "id": 19,
     "name": "RIPPED V8 - 60 CPAS ",
     "brand": "Star Nutrition",
-    "price": 0,
+    "price": 20000,
     "sizes": [
       "60 CAPSULAS"
     ],
@@ -531,7 +531,9 @@
       "300grs"
     ],
     "shortdesc": "",
-    "flavors": [],
+    "flavors": [
+      "sin sabor"
+    ],
     "nutrition": [],
     "desc": "Suplemento de creatina monohidrato ultramicronizada de máxima pureza, diseñado para potenciar fuerza, resistencia y recuperación muscular durante entrenamientos intensos.",
     "category": "creatinas",
