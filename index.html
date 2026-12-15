@@ -3320,7 +3320,7 @@
   (function initPromoBar() {
     const bar = document.getElementById('promo-bar');
     if (!bar) return;
-    const MSGS = ['&#127991;&#65039; Promos en combos', '&#128184; Descuentos especiales', '&#128666; Env&iacute;o gratis'];
+    const MSGS = ['&#127991;&#65039; Promos en combos', '&#128184; Descuentos especiales', '&#128666; Env&iacute;o gratis desde $70.000'];
     const unit = MSGS.map(m => `<span class="promo-item">${m}</span><span class="promo-sep">&#9679;</span>`).join('');
     const group = `<div class="promo-group">${unit.repeat(4)}</div>`;
     bar.innerHTML = `<div class="promo-track">${group}${group}</div>`;
