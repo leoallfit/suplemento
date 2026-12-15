@@ -1,5 +1,18 @@
 [
   {
+    "id": 28,
+    "name": "Nuevo Combo",
+    "brand": "AllFit",
+    "price": 0,
+    "size": "Pack",
+    "shortdesc": "",
+    "flavors": [],
+    "nutrition": [],
+    "desc": "",
+    "category": "combos",
+    "combo_items": []
+  },
+  {
     "id": 27,
     "name": "PRE ENTRENO STAR PUMP 3D ",
     "brand": "Star Nutrition",
