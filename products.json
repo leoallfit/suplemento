@@ -3,7 +3,7 @@
     "id": 28,
     "name": "Proteina + creatina star ",
     "brand": "AllFit",
-    "price": 0,
+    "price": 112000,
     "size": "Pack",
     "shortdesc": "",
     "flavors": [],
@@ -13,6 +13,10 @@
     "combo_items": [
       {
         "product_id": 1,
+        "qty": 1
+      },
+      {
+        "product_id": 2,
         "qty": 1
       }
     ]
