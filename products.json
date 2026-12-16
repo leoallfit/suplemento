@@ -1,5 +1,18 @@
 [
   {
+    "id": 31,
+    "name": "CREATINA X3 STAR ",
+    "brand": "AllFit",
+    "price": 0,
+    "size": "Pack",
+    "shortdesc": "",
+    "flavors": [],
+    "nutrition": [],
+    "desc": "",
+    "category": "combos",
+    "combo_items": []
+  },
+  {
     "id": 30,
     "name": "Proteina + Creatina GOLD ",
     "brand": "Gold Nutrition",
