@@ -2,7 +2,7 @@
   {
     "id": 30,
     "name": "Proteina + Creatina GOLD ",
-    "brand": "AllFit",
+    "brand": "Gold Nutrition",
     "price": 110000,
     "size": "Pack",
     "shortdesc": "combo creatina 300g y whey 2lbs ",
@@ -54,7 +54,7 @@
   {
     "id": 28,
     "name": "Proteina + creatina star ",
-    "brand": "Gold Nutrition",
+    "brand": "Star Nutrition",
     "price": 112000,
     "size": "Pack",
     "shortdesc": "Proteina star 2lbs y creatina 300grs ",
@@ -164,7 +164,7 @@
   {
     "id": 23,
     "name": "BCAA 2000 X120 CAPS ",
-    "brand": "AllFit",
+    "brand": "Star Nutrition",
     "price": 22000,
     "sizes": [
       "120CAPS"
