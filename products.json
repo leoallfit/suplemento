@@ -1,5 +1,18 @@
 [
   {
+    "id": 30,
+    "name": "Nuevo Combo",
+    "brand": "AllFit",
+    "price": 0,
+    "size": "Pack",
+    "shortdesc": "",
+    "flavors": [],
+    "nutrition": [],
+    "desc": "",
+    "category": "combos",
+    "combo_items": []
+  },
+  {
     "id": 29,
     "name": "ZMA GOLD ",
     "brand": "",
