@@ -2149,10 +2149,20 @@
   </div>
 </section>
 
+<section id="mas-vendidos" style="display:none">
+  <div class="container">
+    <div class="section-title">
+      <h2>Más <span>Vendidos</span></h2>
+      <p>Los favoritos de nuestros clientes</p>
+    </div>
+    <div class="products" id="products-best-grid"></div>
+  </div>
+</section>
+
 <section id="productos-general">
   <div class="container">
     <div class="section-title">
-      <h2>Productos <span>General</span></h2>
+      <h2>Productos</h2>
       <p>Todos nuestros suplementos</p>
     </div>
     <div class="products" id="products-grid"></div>
@@ -3282,6 +3292,8 @@
     if (combosGrid)  combosGrid.innerHTML  = combos.map(makeCard).join('');
     if (noMsg)       noMsg.style.display   = combos.length ? 'none' : '';
     if (generalGrid) generalGrid.innerHTML = general.map(makeCard).join('');
+    const bestGrid = document.getElementById('products-best-grid');
+    if (bestGrid) bestGrid.innerHTML = active.filter(p => p.bestseller).map(makeCard).join('');
     const secGeneral = document.getElementById('productos-general');
     if (secGeneral)  secGeneral.style.display = general.length ? '' : 'none';
     if (typeof applyVisibility === 'function') applyVisibility();
@@ -3659,8 +3671,9 @@
     });
     // Ocultar secciones sin resultados
     const filtering = !!(query || activeFilter);
-    ['productos', 'productos-general'].forEach(sid => {
+    ['productos', 'mas-vendidos', 'productos-general'].forEach(sid => {
       const sec = document.getElementById(sid);
+      if (!sec) return;
       const any = [...sec.querySelectorAll('.product')].some(c => c.style.display !== 'none');
       sec.style.display = (any || (!filtering && sid === 'productos')) ? '' : 'none';
     });
@@ -4573,6 +4586,7 @@
             ${CATEGORIES.map(c => `<option value="${c}" ${c === p.category ? 'selected' : ''}>${CAT_LABELS[c]}</option>`).join('')}
           </select>
           <div class="editor-actions">
+            <button class="editor-btn" style="${p.bestseller ? 'background:#c8ff2e;border-color:#c8ff2e;color:#0c0e0d;' : 'background:transparent;border-color:#c8ff2e;color:#c8ff2e;'}" onclick="toggleBestseller(${p.id})">${p.bestseller ? '★ Más vendido (quitar)' : '☆ Más vendido'}</button>
             <button class="editor-btn" style="${p.soldout ? 'background:#ff4757;border-color:#ff4757;' : 'background:transparent;border-color:#ff4757;color:#ff4757;'}color:${p.soldout ? '#fff' : '#ff4757'};" onclick="toggleSoldout(${p.id})">${p.soldout ? '✓ Sin stock (reponer)' : 'Sin stock'}</button>
             <button class="editor-btn" style="background:#b45309;border-color:#b45309;color:#fff;" onclick="archiveProduct(${p.id})">Archivar</button>
           </div>
@@ -4719,6 +4733,15 @@
     renderProductEditor();
   }
 
+  function toggleBestseller(id) {
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p) return;
+    p.bestseller = !p.bestseller;
+    saveProducts();
+    renderProducts();
+    renderProductEditor();
+    toast(p.bestseller ? 'Agregado a Más vendidos' : 'Quitado de Más vendidos', 'success');
+  }
   function toggleSoldout(id) {
     const p = PRODUCTS.find(x => x.id === id);
     if (!p) return;
