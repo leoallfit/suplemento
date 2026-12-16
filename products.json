@@ -6,7 +6,9 @@
     "price": 70000,
     "size": "Pack",
     "shortdesc": "3 creatinas al mejor precio. 300g cada una ",
-    "flavors": [],
+    "flavors": [
+      "flavorless"
+    ],
     "nutrition": [],
     "desc": "",
     "category": "combos",
