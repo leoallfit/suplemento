@@ -1448,6 +1448,7 @@
   .promo-sep{opacity:.45;font-size:10px}
   @keyframes promoScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   @media (max-width:480px){.promo-bar{font-size:11.5px;letter-spacing:1px}.promo-item{padding:0 18px}}
+  body.data-loading #categorias,body.data-loading #productos,body.data-loading #productos-general,body.data-loading .hero-photos{visibility:hidden}
   .wa-float{position:fixed;right:20px;bottom:20px;z-index:150;width:64px;height:64px;border-radius:50%;display:block;box-shadow:0 8px 24px rgba(0,0,0,.45)}
   .wa-float img{width:100%;height:100%;display:block;border-radius:50%}
   @media (max-width:600px){.wa-float{right:14px;bottom:14px;width:58px;height:58px}}
@@ -2059,7 +2060,7 @@
   }
 </style>
 </head>
-<body>
+<body class="data-loading">
 
 <!-- Overlay de mantenimiento (visible para visitantes cuando está activo) -->
 <div id="maintenance-overlay">
@@ -3246,8 +3247,10 @@
     if (typeof renderMarcas     === 'function') renderMarcas();
     if (typeof refreshCart      === 'function') refreshCart();
     if (typeof checkMaintenanceMode === 'function') checkMaintenanceMode();
+    document.body.classList.remove('data-loading');
     await applySheetPrices();
   })();
+  setTimeout(() => document.body.classList.remove('data-loading'), 5000);
 
   function renderProducts() {
     const makeCard = p => `
@@ -4763,9 +4766,6 @@
     location.reload();
   }
 
-  // Render product grid on load
-  renderProducts();
-  renderMarcas();
 </script>
 
 </body>
