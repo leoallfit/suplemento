@@ -2045,9 +2045,13 @@
     .hero{text-align:left} .hero p{margin-left:0}
     .header-inner{padding:10px 14px}
     .section-title h2,.marcas-title,.como h2{font-size:34px}
-    .categories{grid-template-columns:repeat(3,1fr);gap:8px}
-    .category{padding:6px}
-    .category h3,.category.has-cover .category-label h3{font-size:14px;letter-spacing:0}
+    .categories{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+    .category{padding:4px;border-radius:10px}
+    .category.has-cover .cat-cover-img{border-radius:8px}
+    .category.has-cover .category-label{padding:5px 0 1px}
+    .category h3,.category.has-cover .category-label h3{font-size:9.5px;letter-spacing:0;line-height:1.15;text-align:center;overflow-wrap:normal;hyphens:none}
+    .categories .category.has-cover .category-label h3,.categories .category h3{font-size:clamp(7.5px,2.15vw,9.5px)}
+    .categories .category,.categories .category.has-cover{padding:4px 2px}
     .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .product-image{height:160px;margin:6px 6px 0}
     .product-info{padding:10px}
