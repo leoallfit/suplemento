@@ -1,7 +1,7 @@
 [
   {
     "id": 30,
-    "name": "Nuevo Combo",
+    "name": "Proteina + Creatina GOLD ",
     "brand": "AllFit",
     "price": 0,
     "size": "Pack",
@@ -10,7 +10,16 @@
     "nutrition": [],
     "desc": "",
     "category": "combos",
-    "combo_items": []
+    "combo_items": [
+      {
+        "product_id": 8,
+        "qty": 1
+      },
+      {
+        "product_id": 11,
+        "qty": 1
+      }
+    ]
   },
   {
     "id": 29,
