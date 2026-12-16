@@ -2,7 +2,7 @@
   {
     "id": 31,
     "name": "CREATINA X3 STAR ",
-    "brand": "AllFit",
+    "brand": "Star Nutrition",
     "price": 70000,
     "size": "Pack",
     "shortdesc": "3 creatinas al mejor precio. 300g cada una ",
@@ -15,6 +15,10 @@
         "product_id": 1,
         "qty": 3
       }
+    ],
+    "images": [],
+    "sizes": [
+      "Pack"
     ]
   },
   {
