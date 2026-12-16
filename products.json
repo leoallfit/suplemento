@@ -35,7 +35,7 @@
   {
     "id": 29,
     "name": "ZMA GOLD ",
-    "brand": "",
+    "brand": "Gold Nutrition",
     "price": 0,
     "sizes": [
       "60 cápsulas"
@@ -104,7 +104,7 @@
   {
     "id": 26,
     "name": "C4 ULTIMATE CELLUCOR STRAWBERRY ",
-    "brand": "",
+    "brand": "Cellucor",
     "price": 90000,
     "sizes": [
       "470G"
@@ -122,7 +122,7 @@
   {
     "id": 25,
     "name": "C4 CELLUCOR ",
-    "brand": "",
+    "brand": "Cellucor",
     "price": 85000,
     "sizes": [
       "470G"
@@ -202,7 +202,7 @@
   {
     "id": 21,
     "name": "LIPO GOLD 60 Caps ",
-    "brand": "",
+    "brand": "Gold Nutrition",
     "price": 22430,
     "sizes": [
       "60 capsulas"
@@ -261,7 +261,7 @@
   {
     "id": 18,
     "name": "whey ripped 2lbs - gold ",
-    "brand": "",
+    "brand": "Gold Nutrition",
     "price": 105000,
     "sizes": [
       "2lbs"
@@ -306,7 +306,7 @@
   {
     "id": 16,
     "name": "5LB GAINER GOLD ",
-    "brand": "",
+    "brand": "Gold Nutrition",
     "price": 88900,
     "sizes": [
       "5lbs"
@@ -350,7 +350,7 @@
   {
     "id": 14,
     "name": "SYNTHA 6- 1,4LB BSN ",
-    "brand": "",
+    "brand": "Syntha",
     "price": 147000,
     "sizes": [
       "1,4 lbs"
@@ -373,7 +373,7 @@
   {
     "id": 13,
     "name": "Whey syntha 6 x5lbs bsn ",
-    "brand": "",
+    "brand": "Syntha",
     "price": 388000,
     "sizes": [
       "5lbs"
@@ -395,7 +395,7 @@
   {
     "id": 12,
     "name": "ISO GOLD PROTEIN 2LBS ",
-    "brand": "",
+    "brand": "Gold Nutrition",
     "price": 116000,
     "sizes": [
       "2 lbs"
@@ -414,7 +414,7 @@
   {
     "id": 11,
     "name": "Whey protein gold 2lbs ",
-    "brand": "",
+    "brand": "Gold Nutrition",
     "price": 90000,
     "sizes": [
       "2lbs"
@@ -433,7 +433,7 @@
   {
     "id": 10,
     "name": "Whey PROTEIN Gold 5lbs",
-    "brand": "",
+    "brand": "Gold Nutrition",
     "price": 220000,
     "sizes": [
       "5lbs"
@@ -456,7 +456,7 @@
   {
     "id": 9,
     "name": "Creatina Gold 1kg ",
-    "brand": "",
+    "brand": "Gold Nutrition",
     "price": 65000,
     "sizes": [
       "1kg"
@@ -475,7 +475,7 @@
   {
     "id": 8,
     "name": "Creatina Gold 300g ",
-    "brand": "",
+    "brand": "Gold Nutrition",
     "price": 23900,
     "sizes": [
       "300grs"
