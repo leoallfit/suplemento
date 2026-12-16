@@ -7,7 +7,9 @@
     "size": "Pack",
     "shortdesc": "3 creatinas al mejor precio. 300g cada una ",
     "flavors": [
-      "flavorless"
+      "flavorless",
+      "limon",
+      "uva"
     ],
     "nutrition": [],
     "desc": "",
@@ -82,7 +84,9 @@
     "price": 112000,
     "size": "Pack",
     "shortdesc": "Proteina star 2lbs y creatina 300grs ",
-    "flavors": [],
+    "flavors": [
+      "chocolate"
+    ],
     "nutrition": [],
     "desc": "",
     "category": "combos",
