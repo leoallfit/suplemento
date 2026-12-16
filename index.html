@@ -3292,20 +3292,35 @@
   function renderHeroPhotos() {
     const el = document.getElementById('hero-photos');
     if (!el) return;
-    const picks = [...PRODUCTS].filter(p => !p.archived && p.image)
-      .sort((a, b) => (b.category === 'combos') - (a.category === 'combos'))
-      .slice(0, 3);
+    // Todos los productos activos con foto (combos primero)
+    const items = [...PRODUCTS].filter(p => !p.archived && p.image)
+      .sort((a, b) => (b.category === 'combos') - (a.category === 'combos'));
+    const N = items.length;
     clearInterval(window._heroTimer);
-    el.innerHTML = picks.map((p, i) =>
-      `<button type="button" data-id="${p.id}" data-pos="${i}" aria-label="${esc(p.name)}"><img src="${p.image}" alt=""></button>`
-    ).join('');
+    if (!N) { el.innerHTML = ''; return; }
+    const n = Math.min(N, 3);                 // tarjetas en pantalla: frente + 2 atrás
+    let cursor = 0;                           // índice del producto al frente
+    // frente = cursor, derecha = cursor+1, izquierda = cursor-1
+    const idxFor = pos => pos === 0 ? 0 : pos === 1 ? 1 % N : (N - 1);
+    el.innerHTML = Array.from({ length: n }, (_, pos) => {
+      const it = items[idxFor(pos)];
+      return `<button type="button" data-id="${it.id}" data-pos="${pos}" aria-label="${esc(it.name)}"><img src="${it.image}" alt=""></button>`;
+    }).join('');
     const btns = [...el.querySelectorAll('button')];
-    if (!btns.length) return;
+    const setItem = (b, it) => { b.dataset.id = it.id; b.setAttribute('aria-label', it.name); b.firstElementChild.src = it.image; };
     // Carrusel en círculo: frente -> izquierda (atrás) -> derecha (atrás) -> frente
-    const step = () => btns.forEach(b => { b.dataset.pos = (+b.dataset.pos + btns.length - 1) % btns.length; });
+    const step = () => {
+      cursor = (cursor + 1) % N;
+      btns.forEach(b => {
+        const old = +b.dataset.pos;
+        b.dataset.pos = (old + n - 1) % n;
+        // la tarjeta que pasa por detrás hacia la derecha toma el próximo producto
+        if (n === 3 && old === 2) { const nx = items[(cursor + 1) % N]; setTimeout(() => setItem(b, nx), 400); }
+      });
+    };
     const start = () => {
       clearInterval(window._heroTimer);
-      if (btns.length < 2) return;
+      if (n < 2) return;
       window._heroTimer = setInterval(step, 2800);
     };
     btns.forEach(b => b.addEventListener('click', () => {
