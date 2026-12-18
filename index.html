@@ -1453,6 +1453,16 @@
   .wa-float img{width:100%;height:100%;display:block;border-radius:50%}
   @media (max-width:600px){.wa-float{right:14px;bottom:14px;width:58px;height:58px}}
   .toast-container{bottom:90px!important}
+  .pm-addons{margin-top:22px;padding-top:18px;border-top:1px solid var(--line,#2a2a2a)}
+  .pm-addons-title{font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:800;font-size:18px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;color:var(--accent,#c8ff2e)}
+  .addon-row{display:flex;align-items:center;gap:12px;padding:8px;margin-bottom:8px;background:var(--panel,#161816);border:1px solid var(--line,#2a2a2a);border-radius:10px}
+  .addon-img{width:52px;height:52px;flex-shrink:0;border-radius:8px;background:var(--photo,#f4f5f2);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
+  .addon-img img{width:100%;height:100%;object-fit:contain}
+  .addon-info{flex:1;min-width:0;cursor:pointer}
+  .addon-name{font-weight:700;font-size:13px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .addon-price{font-size:13px;color:var(--accent,#c8ff2e);font-weight:800;margin-top:2px}
+  .addon-btn{flex-shrink:0;background:transparent;border:1px solid var(--accent,#c8ff2e);color:var(--accent,#c8ff2e);font-weight:800;font-size:12px;letter-spacing:.5px;text-transform:uppercase;padding:8px 12px;border-radius:8px;cursor:pointer}
+  .addon-btn:hover{background:var(--accent,#c8ff2e);color:#0c0e0d}
   .badge-soldout{position:absolute;top:10px;left:10px;z-index:3;background:#ff4757;color:#fff;font-weight:800;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:5px 11px;border-radius:999px}
   .product.soldout .product-image>*:not(.badge-soldout){opacity:.45;filter:grayscale(1)}
   .product.soldout .add-cart,.btn.is-soldout{background:#2a2a2a!important;color:#888!important;border-color:#2a2a2a!important;cursor:not-allowed;box-shadow:none!important}
@@ -2439,6 +2449,10 @@
       <div id="pm-combo-items"></div>
     </div>
     <button class="btn" id="pm-add-btn" style="margin-top:24px;width:100%;" onclick="addCurrentProductToCart()">+ Añadir al carrito</button>
+    <div id="pm-addons-wrap" class="pm-addons" style="display:none">
+      <div class="pm-addons-title">Agregá a tu compra</div>
+      <div id="pm-addons"></div>
+    </div>
   </div>
 </div>
 
@@ -3887,7 +3901,52 @@
       comboWrap.style.display = 'none';
     }
 
+    renderAddons(p);
     document.getElementById('product-modal').classList.add('active');
+  }
+
+  // ---------- Complementos recomendados (debajo del botón de compra) ----------
+  const ADDON_AUTO = {
+    proteinas: ['creatinas', 'recuperacion'], creatinas: ['proteinas', 'recuperacion'],
+    preentreno: ['creatinas', 'recuperacion'], recuperacion: ['proteinas', 'creatinas'],
+    quemadores: ['proteinas', 'vitaminas'], vitaminas: ['proteinas', 'creatinas'],
+    volumen: ['creatinas', 'recuperacion'], combos: []
+  };
+  function getAddons(p) {
+    const ok = x => x && x.id !== p.id && !x.archived && !x.soldout && x.category !== 'combos';
+    if (Array.isArray(p.addons) && p.addons.length) {
+      return p.addons.map(id => PRODUCTS.find(x => x.id === id)).filter(ok).slice(0, 4);
+    }
+    // Sin selección manual: sugerir de categorías que combinan (misma marca primero)
+    const cats = ADDON_AUTO[p.category] || [];
+    const pool = PRODUCTS.filter(x => ok(x) && cats.includes(x.category));
+    pool.sort((a, b) => (cats.indexOf(a.category) - cats.indexOf(b.category)) || ((b.brand === p.brand) - (a.brand === p.brand)) || ((!!b.bestseller) - (!!a.bestseller)));
+    const out = [], seen = new Set();
+    pool.forEach(x => { if (out.length < 3 && !seen.has(x.category)) { out.push(x); seen.add(x.category); } });
+    return out;
+  }
+  function renderAddons(p) {
+    const wrap = document.getElementById('pm-addons-wrap');
+    const el = document.getElementById('pm-addons');
+    if (!wrap || !el) return;
+    const list = getAddons(p);
+    if (!list.length) { wrap.style.display = 'none'; el.innerHTML = ''; return; }
+    el.innerHTML = list.map(a => {
+      const multi = (a.flavors && a.flavors.length > 1) || (a.sizes && a.sizes.length > 1);
+      return `<div class="addon-row">
+        <div class="addon-img" onclick="openProduct(${a.id})">${imgFor(a)}</div>
+        <div class="addon-info" onclick="openProduct(${a.id})"><div class="addon-name">${esc(a.name)}</div><div class="addon-price">${formatPrice(a.price)}</div></div>
+        <button class="addon-btn" onclick="addAddon(${a.id})">${multi ? 'Elegir' : '+ Añadir'}</button>
+      </div>`;
+    }).join('');
+    wrap.style.display = 'block';
+  }
+  function addAddon(id) {
+    const a = PRODUCTS.find(x => x.id === id);
+    if (!a) return;
+    const fl = a.flavors || [], sz = a.sizes && a.sizes.length ? a.sizes : (a.size ? [a.size] : []);
+    if (fl.length > 1 || sz.length > 1) { openProduct(id); return; }
+    addProductToCart(id, fl[0] || null, sz[0] || null);
   }
 
   function openLightbox(src, alt) {
@@ -4585,6 +4644,19 @@
               ${(p.flavors||[]).map((f,i)=>`<span style="background:#1e1e1e;border:1px solid #333;padding:3px 8px;font-size:11px;border-radius:3px;display:inline-flex;align-items:center;gap:5px;">${esc(f)}<button onclick="removeFlavor(${p.id},${i})" style="background:none;border:none;color:#888;cursor:pointer;font-size:13px;line-height:1;padding:0;">&times;</button></span>`).join('')}
             </div>
           </div>
+          <div style="background:#111;border:1px solid #2a2a2a;padding:8px 10px;">
+            <div style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Recomendados al comprar (si lo dejás vacío se sugieren solos)</div>
+            <div style="display:flex;gap:6px;margin-bottom:6px;">
+              <select id="adsel-${p.id}" style="flex:1;min-width:0;background:#1a1a1a;border:1px solid #2a2a2a;color:#fff;padding:6px 8px;font-size:12px;font-family:inherit;outline:none;">
+                <option value="">Elegir producto…</option>
+                ${PRODUCTS.filter(x => x.id !== p.id && !x.archived && x.category !== 'combos' && !(p.addons||[]).includes(x.id)).map(x => `<option value="${x.id}">${esc(x.name.trim())}</option>`).join('')}
+              </select>
+              <button class="editor-btn" onclick="addAddonRec(${p.id},document.getElementById('adsel-${p.id}'))" style="flex-shrink:0;padding:6px 12px;">+</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:4px;">
+              ${(p.addons||[]).map((aid,i) => { const ref = PRODUCTS.find(x => x.id === aid); return ref ? `<span style="background:#1e1e1e;border:1px solid #333;padding:3px 8px;font-size:11px;border-radius:3px;display:inline-flex;align-items:center;gap:5px;">${esc(ref.name.trim())}<button onclick="removeAddonRec(${p.id},${i})" style="background:none;border:none;color:#888;cursor:pointer;font-size:13px;line-height:1;padding:0;">&times;</button></span>` : ''; }).join('')}
+            </div>
+          </div>
           <input type="text" value="${esc(p.shortdesc)}" placeholder="Descripción corta" onchange="updateProduct(${p.id}, 'shortdesc', this.value)">
           <textarea rows="3" placeholder="Descripción larga (se muestra en el desplegable)" onchange="updateProduct(${p.id}, 'desc', this.value)" style="background:#1a1a1a;border:1px solid #2a2a2a;color:#fff;padding:7px 10px;font-size:13px;font-family:inherit;outline:none;width:100%;resize:vertical;">${esc(p.desc)}</textarea>
           <select onchange="updateProduct(${p.id}, 'category', this.value)">
@@ -4738,6 +4810,23 @@
     renderProductEditor();
   }
 
+  function addAddonRec(id, sel) {
+    const aid = +sel.value;
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p || !aid) return;
+    if (!p.addons) p.addons = [];
+    if (p.addons.length >= 4) { toast('Máximo 4 recomendados', 'error'); return; }
+    if (!p.addons.includes(aid)) p.addons.push(aid);
+    saveProducts();
+    renderProductEditor();
+  }
+  function removeAddonRec(id, idx) {
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p || !p.addons) return;
+    p.addons.splice(idx, 1);
+    saveProducts();
+    renderProductEditor();
+  }
   function toggleBestseller(id) {
     const p = PRODUCTS.find(x => x.id === id);
     if (!p) return;
