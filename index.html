@@ -1463,6 +1463,13 @@
   .addon-price{font-size:13px;color:var(--accent,#c8ff2e);font-weight:800;margin-top:2px}
   .addon-btn{flex-shrink:0;background:transparent;border:1px solid var(--accent,#c8ff2e);color:var(--accent,#c8ff2e);font-weight:800;font-size:12px;letter-spacing:.5px;text-transform:uppercase;padding:8px 12px;border-radius:8px;cursor:pointer}
   .addon-btn:hover{background:var(--accent,#c8ff2e);color:#0c0e0d}
+  .product-cuotas{font-size:11px;font-weight:700;color:var(--muted,#8a8f8c);margin-top:3px;letter-spacing:.2px}
+  .pm-cuotas{display:none;margin:6px 0 2px;font-size:13px;font-weight:700;color:var(--accent,#c8ff2e)}
+  .pay-opt{display:flex;align-items:flex-start;gap:8px;padding:9px 10px;margin-bottom:6px;border:1px solid #333;border-radius:8px;font-size:13px;cursor:pointer;color:#ddd;line-height:1.3}
+  .pay-opt input{margin-top:2px;accent-color:#c8ff2e}
+  .pay-opt.sel{border-color:var(--accent,#c8ff2e);background:rgba(200,255,46,.06)}
+  .pay-opt.off{opacity:.45;cursor:not-allowed}
+  .pay-opt small{display:block;color:#888;font-size:11px;margin-top:2px}
   .badge-soldout{position:absolute;top:10px;left:10px;z-index:3;background:#ff4757;color:#fff;font-weight:800;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:5px 11px;border-radius:999px}
   .product.soldout .product-image>*:not(.badge-soldout){opacity:.45;filter:grayscale(1)}
   .product.soldout .add-cart,.btn.is-soldout{background:#2a2a2a!important;color:#888!important;border-color:#2a2a2a!important;cursor:not-allowed;box-shadow:none!important}
@@ -2397,10 +2404,16 @@
         onfocus="this.style.borderColor='#0066ff'" onblur="this.style.borderColor='#333'"
         oninput="localStorage.setItem('suplefit_customer_name',this.value.trim())">
     </div>
+    <div id="cart-pay" style="margin-bottom:12px;">
+      <label style="display:block;font-size:11px;color:#888;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px;">Medio de pago</label>
+      <label class="pay-opt sel" id="pay-opt-cash"><input type="radio" name="cart-pay" value="cash" checked onchange="setPayMethod('cash')"><span>Efectivo o transferencia</span></label>
+      <label class="pay-opt" id="pay-opt-card"><input type="radio" name="cart-pay" value="card" onchange="setPayMethod('card')"><span id="pay-card-label">&#128179; Tarjeta de crédito · 3 cuotas sin interés</span></label>
+    </div>
     <div class="cart-total">
       <span>Total</span>
       <span id="cart-total-amount">$0</span>
     </div>
+    <div id="cart-cuotas" style="display:none;text-align:right;font-size:13px;font-weight:700;color:var(--accent,#c8ff2e);margin:-6px 0 12px;"></div>
     <button class="btn btn-wa" onclick="checkout()">Pedir por WhatsApp</button>
   </div>
 </aside>
@@ -2422,6 +2435,7 @@
         <h3 id="pm-name"></h3>
         <div id="pm-old-price" style="display:none;"></div>
         <div class="price" id="pm-price"></div>
+        <div class="pm-cuotas" id="pm-cuotas"></div>
         <p class="shortdesc" id="pm-shortdesc" style="color:#aaa; font-size:14px; margin-top:4px;"></p>
       </div>
     </div>
@@ -2771,6 +2785,10 @@
   function formatPrice(n) {
     return '$' + n.toLocaleString('es-AR');
   }
+  // Pago con tarjeta de crédito: 3 cuotas sin interés. El precio (total) se carga en el admin: price_card
+  const CARD_INSTALLMENTS = 3;
+  function cardPriceOf(p) { return p && p.price_card > 0 ? p.price_card : 0; }
+  function cuotaText(total) { return CARD_INSTALLMENTS + ' cuotas sin interés de ' + formatPrice(Math.round(total / CARD_INSTALLMENTS)); }
   function iconFor(p) { return ICONS[p.category] || '&#128170;'; }
   function imgFor(p) {
     const src = (p.images && p.images.length) ? p.images[0] : (p.image || null);
@@ -3322,6 +3340,7 @@
             <div>
               ${p.original_price > 0 ? `<span class="product-old-price">${formatPrice(p.original_price)}</span>` : ''}
               <span class="product-price">${formatPrice(p.price)}</span>
+              ${cardPriceOf(p) ? `<div class="product-cuotas">&#128179; ${CARD_INSTALLMENTS} cuotas de ${formatPrice(Math.round(cardPriceOf(p) / CARD_INSTALLMENTS))} sin interés</div>` : ''}
             </div>
             <button class="add-cart" ${p.soldout ? 'disabled' : ''} onclick="event.stopPropagation();quickAdd(${p.id})">${p.soldout ? 'Sin stock' : '+ Añadir'}</button>
           </div>
@@ -3432,6 +3451,22 @@
   })();
   const CART_KEY = 'puresupp_cart_v1';
   let cart = [];
+  let payMethod = 'cash'; // 'cash' (efectivo/transferencia) | 'card' (tarjeta, 3 cuotas sin interés)
+  // Precio unitario de una línea del carrito según el medio de pago elegido
+  function unitPriceOf(i) {
+    if (payMethod === 'card') return cardPriceOf(PRODUCTS.find(x => x.id === i.id));
+    return i.price;
+  }
+  function cartTotalFor(method) {
+    return cart.reduce((s, i) => s + (method === 'card' ? cardPriceOf(PRODUCTS.find(x => x.id === i.id)) : i.price) * i.qty, 0);
+  }
+  function cardAvailable() {
+    return cart.length > 0 && cart.every(i => cardPriceOf(PRODUCTS.find(x => x.id === i.id)) > 0);
+  }
+  function setPayMethod(m) {
+    payMethod = (m === 'card' && cardAvailable()) ? 'card' : 'cash';
+    refreshCart();
+  }
   try {
     const _saved = localStorage.getItem(CART_KEY);
     if (_saved) cart = JSON.parse(_saved) || [];
@@ -3521,7 +3556,7 @@
         <div class="cart-item-info">
           <div class="cart-item-name">${i.name}</div>
           ${(i.flavor || i.size) ? `<div class="cart-item-flavor">${[i.flavor, i.size].filter(Boolean).join(' · ')}</div>` : ''}
-          <div class="cart-item-price">${formatPrice(i.price * i.qty)}</div>
+          <div class="cart-item-price">${formatPrice(unitPriceOf(i) * i.qty)}</div>
           <div class="qty">
             <button onclick="changeQty('${i.key}', -1)">-</button>
             <span>${i.qty}</span>
@@ -3531,8 +3566,27 @@
         <button class="cart-remove" onclick="removeFromCart('${i.key}')" aria-label="Eliminar">&times;</button>
       </div>
     `).join('');
-    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const okCard = cardAvailable();
+    if (!okCard && payMethod === 'card') { payMethod = 'cash'; return refreshCart(); }
+    const total = cartTotalFor(payMethod);
     document.getElementById('cart-total-amount').textContent = formatPrice(total);
+    // Selector de medio de pago
+    const optCash = document.getElementById('pay-opt-cash'), optCard = document.getElementById('pay-opt-card');
+    if (optCash && optCard) {
+      const cardAny = cart.some(i => cardPriceOf(PRODUCTS.find(x => x.id === i.id)) > 0);
+      document.getElementById('cart-pay').style.display = cardAny ? '' : 'none';
+      optCash.classList.toggle('sel', payMethod === 'cash');
+      optCard.classList.toggle('sel', payMethod === 'card');
+      optCard.classList.toggle('off', !okCard);
+      optCard.querySelector('input').disabled = !okCard;
+      optCard.querySelector('input').checked = payMethod === 'card';
+      optCash.querySelector('input').checked = payMethod === 'cash';
+      document.getElementById('pay-card-label').innerHTML = okCard
+        ? `&#128179; Tarjeta de crédito · ${CARD_INSTALLMENTS} cuotas sin interés<small>Total ${formatPrice(cartTotalFor('card'))}</small>`
+        : `&#128179; Tarjeta de crédito · ${CARD_INSTALLMENTS} cuotas sin interés<small>No disponible para todos los productos del carrito</small>`;
+    }
+    const cu = document.getElementById('cart-cuotas');
+    if (cu) { cu.style.display = payMethod === 'card' ? 'block' : 'none'; cu.textContent = payMethod === 'card' ? cuotaText(total) : ''; }
   }
 
   function changeQty(key, delta) {
@@ -3575,17 +3629,20 @@
       return;
     }
     localStorage.setItem('suplefit_customer_name', customerName);
-    const lines = cart.map(i => `• ${i.name}${i.flavor ? ' (' + i.flavor + ')' : ''} x${i.qty} — ${formatPrice(i.price * i.qty)}`);
-    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const lines = cart.map(i => `• ${i.name}${i.flavor ? ' (' + i.flavor + ')' : ''} x${i.qty} — ${formatPrice(unitPriceOf(i) * i.qty)}`);
+    const total = cartTotalFor(payMethod);
+    const payLine = payMethod === 'card'
+      ? `Medio de pago: *Tarjeta de crédito, ${cuotaText(total)}*`
+      : 'Medio de pago: *Efectivo o transferencia*';
     const greeting = `Hola Leo! Soy *${customerName}*. Quiero hacer este pedido:`;
-    const msg = `${greeting}\n\n${lines.join('\n')}\n\n*Total: ${formatPrice(total)}*`;
+    const msg = `${greeting}\n\n${lines.join('\n')}\n\n*Total: ${formatPrice(total)}*\n${payLine}`;
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     window.open(url, '_blank');
     toast('Abriendo WhatsApp...', 'success');
-    logOrderToSheet([...cart], total, customerName); // async, no bloquea
+    logOrderToSheet([...cart], total, customerName, payMethod); // async, no bloquea
   }
 
-  async function logOrderToSheet(cartItems, total, customerName) {
+  async function logOrderToSheet(cartItems, total, customerName, method) {
     const url = SITE_CONFIG.sheets_url;
     if (!url) return;
     try {
@@ -3595,7 +3652,7 @@
       const params = new URLSearchParams({
         action: 'newOrder',
         items: items,
-        total: formatPrice(total),
+        total: formatPrice(total) + (method === 'card' ? ' (Tarjeta 3 cuotas)' : ''),
         cliente: customerName || ''
       });
       const res = await fetch(url + '?' + params.toString());
@@ -3855,6 +3912,12 @@
     const addBtn = document.getElementById('pm-add-btn');
     if (addBtn) { addBtn.disabled = !!p.soldout; addBtn.classList.toggle('is-soldout', !!p.soldout); addBtn.textContent = p.soldout ? 'Sin stock' : '+ Añadir al carrito'; }
     document.getElementById('pm-price').textContent = formatPrice(p.price);
+    const cuotasEl = document.getElementById('pm-cuotas');
+    if (cuotasEl) {
+      const ct = cardPriceOf(p);
+      cuotasEl.style.display = ct ? 'block' : 'none';
+      cuotasEl.innerHTML = ct ? `&#128179; Con tarjeta de crédito: ${cuotaText(ct)} <span style="color:#888;font-weight:600;">(total ${formatPrice(ct)})</span>` : '';
+    }
     const oldPriceEl = document.getElementById('pm-old-price');
     if (oldPriceEl) {
       if (p.original_price > 0) {
@@ -4650,6 +4713,7 @@
               ${getBrandOptions(p.brand)}
             </select>
             <input type="number" value="${p.price}" placeholder="Precio venta" onchange="updateProduct(${p.id}, 'price', parseFloat(this.value)||0)">
+            <input type="number" value="${p.price_card||''}" placeholder="Precio tarjeta (3 cuotas)" title="Precio total pagando con tarjeta de crédito en 3 cuotas sin interés. Vacío = sin opción de tarjeta" onchange="updateProduct(${p.id}, 'price_card', parseFloat(this.value)||0)" style="border-color:#c8ff2e;">
             <input type="number" value="${p.original_price||''}" placeholder="Precio tachado" title="Precio original (se muestra tachado encima del precio de venta)" onchange="updateProduct(${p.id}, 'original_price', parseFloat(this.value)||0)" style="border-color:#555;">
           </div>
           <div style="background:#111;border:1px solid #2a2a2a;padding:8px 10px;">
