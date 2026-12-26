@@ -2637,7 +2637,7 @@
 
   // ── Productos: agregar/actualizar ─────────────────────
   if (e &amp;&amp; e.parameter &amp;&amp; e.parameter.action === 'addProduct') {
-    var s = ss.getSheets()[0];
+    var s = ss.getSheetByName('Precios') || ss.getSheets()[0];
     var id = e.parameter.id, name = e.parameter.name;
     var price = parseFloat(e.parameter.sale_price) || 0;
     var d = s.getDataRange().getValues(), rowIdx = -1;
@@ -2662,7 +2662,7 @@
   }
 
   // ── Lista de precios ──────────────────────────────────
-  var s = ss.getSheets()[0];
+  var s = ss.getSheetByName('Precios') || ss.getSheets()[0];
   var d = s.getDataRange().getValues(), rows = [];
   for (var i = 1; i &lt; d.length; i++) {
     if (!d[i][0]) continue;
@@ -2911,36 +2911,64 @@
       toast('No se pudo conectar: ' + e.message, 'error');
     }
   }
-  function updateSheetStatus(state) {
+  function updateSheetStatus(state, text) {
     const el = document.getElementById('sheets-sync-status');
     if (!el) return;
     const M = { idle:{t:'Sin configurar',c:'sync-idle'}, ok:{t:'Conectado',c:'sync-ok'}, syncing:{t:'Conectando…',c:'sync-syncing'}, error:{t:'Error',c:'sync-error'} };
     const info = M[state] || M.idle;
-    el.textContent = info.t; el.className = 'sync-status ' + info.c;
+    el.textContent = text || info.t; el.className = 'sync-status ' + info.c;
+  }
+  // Convierte "19700", 19700, "$19.700" o "19.700,50" en número
+  function parseSheetPrice(v) {
+    if (typeof v === 'number') return v;
+    let t = String(v == null ? '' : v).replace(/[^\d.,-]/g, '');
+    if (!t) return NaN;
+    if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+    else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+    return parseFloat(t);
+  }
+  // Parecido entre dos nombres (0 a 1) por palabras en común
+  function nameSimilarity(a, b) {
+    const ta = new Set(normalizeText(a).split(/[^a-z0-9]+/).filter(Boolean));
+    const tb = new Set(normalizeText(b).split(/[^a-z0-9]+/).filter(Boolean));
+    if (!ta.size || !tb.size) return 0;
+    let common = 0; ta.forEach(w => { if (tb.has(w)) common++; });
+    return common / Math.min(ta.size, tb.size);
   }
   async function applySheetPrices() {
     const url = SITE_CONFIG.sheets_url;
     if (!url) return;
     try {
-      const res = await fetch(url);
-      if (!res.ok) return;
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
-      let changed = false;
+      if (!Array.isArray(data)) throw new Error('La respuesta del script no es una lista de productos');
+      const norm = s => normalizeText(s).replace(/\s+/g, ' ').trim();
+      let matched = 0, changed = false;
+      const unmatched = [];
       data.forEach(row => {
-        // 1º — coincidencia por ID
-        let p = PRODUCTS.find(x => x.id === parseInt(row.id));
-        // 2º — fallback por nombre normalizado (sin acentos, minúsculas, sin espacios extra)
-        if (!p && row.name) {
-          const normRow = normalizeText(row.name).replace(/\s+/g, ' ').trim();
-          p = PRODUCTS.find(x => normalizeText(x.name).replace(/\s+/g, ' ').trim() === normRow);
+        // 1º por nombre exacto (sin tildes ni mayúsculas)
+        let p = row.name ? PRODUCTS.find(x => norm(x.name) === norm(row.name)) : null;
+        // 2º por ID, pero solo si el nombre se parece (evita pisar el precio de otro producto con IDs viejos)
+        if (!p) {
+          const byId = PRODUCTS.find(x => x.id === parseInt(row.id));
+          if (byId && (!row.name || nameSimilarity(byId.name, row.name) >= 0.5)) p = byId;
         }
-        if (p && row.sale_price !== '' && row.sale_price !== undefined && row.sale_price !== null) {
-          const price = parseFloat(row.sale_price);
-          if (!isNaN(price) && price > 0) { p.price = price; changed = true; }
-        }
+        if (!p) { unmatched.push(row.name || row.id); return; }
+        matched++;
+        const price = parseSheetPrice(row.sale_price);
+        if (!isNaN(price) && price > 0 && p.price !== price) { p.price = price; changed = true; }
       });
+      window.SHEET_SYNC = { rows: data.length, matched, unmatched };
+      if (data.length && !matched) console.warn('Sheets: ninguna fila coincide con los productos de la web. Revisá que la primera pestaña tenga ID y Nombre iguales a los de la tienda.', unmatched.slice(0, 5));
+      else if (unmatched.length) console.info('Sheets: filas sin coincidencia →', unmatched);
+      updateSheetStatus(data.length && !matched ? 'error' : 'ok', data.length && !matched ? 'Sin coincidencias' : 'Conectado · ' + matched + ' de ' + data.length);
       if (changed) renderProducts();
-    } catch(e) { console.warn('Sheets sync:', e.message); }
+    } catch(e) {
+      console.warn('Sheets sync:', e.message);
+      window.SHEET_SYNC = { error: e.message };
+      updateSheetStatus('error', 'Error de conexión');
+    }
   }
   async function showSheetsDiag() {
     const box = document.getElementById('sheets-diag');
@@ -3027,7 +3055,7 @@
 
   // Productos: agregar/actualizar
   if (e && e.parameter && e.parameter.action === 'addProduct') {
-    var s = ss.getSheets()[0];
+    var s = ss.getSheetByName('Precios') || ss.getSheets()[0];
     var id = e.parameter.id, name = e.parameter.name;
     var price = parseFloat(e.parameter.sale_price) || 0;
     var d = s.getDataRange().getValues(), rowIdx = -1;
@@ -3050,7 +3078,7 @@
   }
 
   // Lista de precios
-  var s = ss.getSheets()[0];
+  var s = ss.getSheetByName('Precios') || ss.getSheets()[0];
   var d = s.getDataRange().getValues(), rows = [];
   for (var i = 1; i < d.length; i++) {
     if (!d[i][0]) continue;
@@ -4264,7 +4292,12 @@
       // Sheets section
       const sheetInput = document.getElementById('sheets-url-input');
       if (sheetInput) sheetInput.value = SITE_CONFIG.sheets_url || '';
-      updateSheetStatus(SITE_CONFIG.sheets_url ? 'ok' : 'idle');
+      const SS = window.SHEET_SYNC;
+      if (SITE_CONFIG.sheets_url && SS) {
+        if (SS.error) updateSheetStatus('error', 'Error de conexión');
+        else if (SS.rows && !SS.matched) updateSheetStatus('error', 'Sin coincidencias');
+        else updateSheetStatus('ok', 'Conectado · ' + SS.matched + ' de ' + SS.rows);
+      } else updateSheetStatus(SITE_CONFIG.sheets_url ? 'ok' : 'idle');
       renderCatCoversEditor();
       checkMaintenanceMode();
     } else {
