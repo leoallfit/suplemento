@@ -3437,7 +3437,7 @@
   (function initPromoBar() {
     const bar = document.getElementById('promo-bar');
     if (!bar) return;
-    const MSGS = ['&#127991;&#65039; Promos en combos', '&#128184; Descuentos especiales', '&#128666; Env&iacute;o gratis desde $70.000'];
+    const MSGS = ['&#127991;&#65039; Promos en combos', '&#128184; Descuentos especiales'];
     const unit = MSGS.map(m => `<span class="promo-item">${m}</span><span class="promo-sep">&#9679;</span>`).join('');
     const group = `<div class="promo-group">${unit.repeat(4)}</div>`;
     bar.innerHTML = `<div class="promo-track">${group}${group}</div>`;
@@ -4298,7 +4298,7 @@
 
   // ---------- Info modal ----------
   const INFO = {
-    envios: { t: 'Envíos y devoluciones', b: 'Envío gratuito a partir de $50.000. Entrega en 24-48h. 30 días para devoluciones sin coste. Reembolso en 7 días tras recibir el producto.' },
+    envios: { t: 'Envíos y devoluciones', b: 'Entrega en 24-48h. 30 días para devoluciones sin coste. Reembolso en 7 días tras recibir el producto.' },
     faq: { t: 'Preguntas frecuentes', b: '¿Cuándo recibiré mi pedido? En 24-48h. ¿Productos certificados? Sí, todos pasan controles de calidad. ¿Métodos de pago? Tarjeta, PayPal, Bizum, transferencia.' },
     contacto: { t: 'Contacto', b: 'Email: hola@suplefit.com · Teléfono: +34 900 000 000 · Horario: L-V 9:00-19:00. Tiempo medio de respuesta: 2 horas.' },
     pedido: { t: 'Seguir mi pedido', b: 'Recibirás un email con el número de seguimiento al enviar tu pedido. También puedes consultarlo desde "Mi cuenta" > "Pedidos".' },
