@@ -8,7 +8,9 @@
       "12 unidades"
     ],
     "shortdesc": "",
-    "flavors": [],
+    "flavors": [
+      "Chocolate negro"
+    ],
     "nutrition": [],
     "desc": "",
     "category": "proteinas"
