@@ -4,7 +4,9 @@
     "name": "Barritas proteicas | Caja 12u",
     "brand": "",
     "price": 0,
-    "sizes": [],
+    "sizes": [
+      "12 unidades"
+    ],
     "shortdesc": "",
     "flavors": [],
     "nutrition": [],
@@ -14,7 +16,7 @@
   {
     "id": 32,
     "name": "Barritas proteicas CAJA x 12 ",
-    "brand": "AllFit",
+    "brand": "",
     "price": 0,
     "sizes": [
       "12 unidades"
