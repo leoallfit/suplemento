@@ -1464,6 +1464,8 @@
   .addon-btn{flex-shrink:0;background:transparent;border:1px solid var(--accent,#c8ff2e);color:var(--accent,#c8ff2e);font-weight:800;font-size:12px;letter-spacing:.5px;text-transform:uppercase;padding:8px 12px;border-radius:8px;cursor:pointer}
   .addon-btn:hover{background:var(--accent,#c8ff2e);color:#0c0e0d}
   .product-cuotas{font-size:11px;font-weight:700;color:var(--muted,#8a8f8c);margin-top:3px;letter-spacing:.2px}
+  .pay-link-btn{display:block;text-align:center;text-decoration:none;margin-top:8px;padding:9px 10px;border-radius:10px;background:#009ee3;color:#fff!important;font-weight:800;font-size:12px;letter-spacing:.4px}
+  .pay-link-btn:hover{filter:brightness(1.1)}
   .pm-cuotas{display:none;margin:6px 0 2px;font-size:13px;font-weight:700;color:var(--accent,#c8ff2e)}
   .pay-opt{display:flex;align-items:flex-start;gap:8px;padding:9px 10px;margin-bottom:6px;border:1px solid #333;border-radius:8px;font-size:13px;cursor:pointer;color:#ddd;line-height:1.3}
   .pay-opt input{margin-top:2px;accent-color:#c8ff2e}
@@ -2469,6 +2471,7 @@
       <div id="pm-combo-items"></div>
     </div>
     <button class="btn" id="pm-add-btn" style="margin-top:24px;width:100%;" onclick="addCurrentProductToCart()">+ Añadir al carrito</button>
+    <a class="pay-link-btn" id="pm-pay-link" href="#" target="_blank" rel="noopener" style="display:none;padding:13px 10px;font-size:14px;">&#128179; PAGAR CON TARJETA</a>
     <div id="pm-addons-wrap" class="pm-addons" style="display:none">
       <div class="pm-addons-title">Agregá a tu compra</div>
       <div id="pm-addons"></div>
@@ -2793,6 +2796,7 @@
   }
   // Pago con tarjeta de crédito: 3 cuotas sin interés. El precio (total) se carga en el admin: price_card
   const CARD_INSTALLMENTS = 3;
+  function payLinkOf(p) { const l = ((p && p.pay_link) || '').trim(); return /^https?:\/\//i.test(l) ? l : ''; }
   function cardPriceOf(p) { return p && p.price_card > 0 ? p.price_card : 0; }
   function cuotaText(total) { return CARD_INSTALLMENTS + ' cuotas sin interés de ' + formatPrice(Math.round(total / CARD_INSTALLMENTS)); }
   function iconFor(p) { return ICONS[p.category] || '&#128170;'; }
@@ -3350,6 +3354,7 @@
             </div>
             <button class="add-cart" ${p.soldout ? 'disabled' : ''} onclick="event.stopPropagation();quickAdd(${p.id})">${p.soldout ? 'Sin stock' : '+ Añadir'}</button>
           </div>
+          ${payLinkOf(p) && !p.soldout ? `<a class="pay-link-btn" href="${payLinkOf(p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">&#128179; PAGAR CON TARJETA</a>` : ''}
         </div>
       </div>`;
     const active  = PRODUCTS.filter(p => !p.archived);
@@ -3918,6 +3923,8 @@
     const addBtn = document.getElementById('pm-add-btn');
     if (addBtn) { addBtn.disabled = !!p.soldout; addBtn.classList.toggle('is-soldout', !!p.soldout); addBtn.textContent = p.soldout ? 'Sin stock' : '+ Añadir al carrito'; }
     document.getElementById('pm-price').textContent = formatPrice(p.price);
+    const plEl = document.getElementById('pm-pay-link');
+    if (plEl) { const l = payLinkOf(p); plEl.style.display = (l && !p.soldout) ? 'block' : 'none'; plEl.href = l || '#'; }
     const cuotasEl = document.getElementById('pm-cuotas');
     if (cuotasEl) {
       const ct = cardPriceOf(p);
@@ -4721,6 +4728,9 @@
             <input type="number" value="${p.price}" placeholder="Precio venta" onchange="updateProduct(${p.id}, 'price', parseFloat(this.value)||0)">
             <input type="number" value="${p.price_card||''}" placeholder="Precio tarjeta (3 cuotas)" title="Precio total pagando con tarjeta de crédito en 3 cuotas sin interés. Vacío = sin opción de tarjeta" onchange="updateProduct(${p.id}, 'price_card', parseFloat(this.value)||0)" style="border-color:#c8ff2e;">
             <input type="number" value="${p.original_price||''}" placeholder="Precio tachado" title="Precio original (se muestra tachado encima del precio de venta)" onchange="updateProduct(${p.id}, 'original_price', parseFloat(this.value)||0)" style="border-color:#555;">
+          </div>
+          <div class="editor-row">
+            <input type="url" value="${(p.pay_link||'').replace(/"/g,'&quot;')}" placeholder="Link de pago (Mercado Pago) — opcional" title="Si lo completás, el producto muestra el botón PAGAR CON TARJETA que abre este link" onchange="updateProduct(${p.id}, 'pay_link', this.value.trim())" style="flex:1;min-width:0;border-color:#009ee3;">
           </div>
           <div style="background:#111;border:1px solid #2a2a2a;padding:8px 10px;">
             <div style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Presentaciones (kg / g / caps / unid)</div>
