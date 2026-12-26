@@ -1,5 +1,17 @@
 [
   {
+    "id": 32,
+    "name": "Nuevo producto",
+    "brand": "AllFit",
+    "price": 0,
+    "sizes": [],
+    "shortdesc": "",
+    "flavors": [],
+    "nutrition": [],
+    "desc": "",
+    "category": "proteinas"
+  },
+  {
     "id": 31,
     "name": "CREATINA X3 STAR ",
     "brand": "Star Nutrition",
@@ -602,7 +614,7 @@
     "id": 3,
     "name": "Creatina Star 1k",
     "brand": "Star Nutrition",
-    "price": 72940,
+    "price": 73000,
     "sizes": [
       "1kg"
     ],
