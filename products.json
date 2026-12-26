@@ -1,5 +1,17 @@
 [
   {
+    "id": 33,
+    "name": "Nuevo producto",
+    "brand": "AllFit",
+    "price": 0,
+    "sizes": [],
+    "shortdesc": "",
+    "flavors": [],
+    "nutrition": [],
+    "desc": "",
+    "category": "proteinas"
+  },
+  {
     "id": 32,
     "name": "Barritas proteicas CAJA x 12 ",
     "brand": "AllFit",
