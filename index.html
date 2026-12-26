@@ -2947,13 +2947,10 @@
       let matched = 0, changed = false;
       const unmatched = [];
       data.forEach(row => {
-        // 1º por nombre exacto (sin tildes ni mayúsculas)
-        let p = row.name ? PRODUCTS.find(x => norm(x.name) === norm(row.name)) : null;
-        // 2º por ID, pero solo si el nombre se parece (evita pisar el precio de otro producto con IDs viejos)
-        if (!p) {
-          const byId = PRODUCTS.find(x => x.id === parseInt(row.id));
-          if (byId && (!row.name || nameSimilarity(byId.name, row.name) >= 0.5)) p = byId;
-        }
+        // 1º por ID (los IDs de la hoja son los de la tienda)
+        let p = PRODUCTS.find(x => x.id === parseInt(row.id));
+        // 2º por nombre exacto (sin tildes ni mayúsculas)
+        if (!p && row.name) p = PRODUCTS.find(x => norm(x.name) === norm(row.name));
         if (!p) { unmatched.push(row.name || row.id); return; }
         matched++;
         const price = parseSheetPrice(row.sale_price);
