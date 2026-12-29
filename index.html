@@ -2414,6 +2414,7 @@
       <span id="cart-total-amount">$0</span>
     </div>
     <button class="btn btn-wa" onclick="checkout()">Pedir por WhatsApp</button>
+    <button class="btn" id="btn-mp" onclick="payWithMercadoPago()" style="display:none;width:100%;margin-top:8px;background:#009ee3;color:#fff;">&#128179; Pagar con Mercado Pago</button>
   </div>
 </aside>
 
@@ -2672,6 +2673,42 @@
     }
     return ContentService.createTextOutput(JSON.stringify({ok:true}))
       .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // Mercado Pago: crear el checkout del carrito (el token va en Propiedades del script, nunca en la web)
+  if (e &amp;&amp; e.parameter &amp;&amp; e.parameter.action === 'createPreference') {
+    var out = function(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); };
+    var token = PropertiesService.getScriptProperties().getProperty('MP_ACCESS_TOKEN');
+    if (!token) return out({ok:false, error:'Falta MP_ACCESS_TOKEN en las propiedades del script'});
+    var items = [];
+    try { items = JSON.parse(e.parameter.items || '[]'); } catch (err) {}
+    var ps = ss.getSheetByName('Precios') || ss.getSheetByName('Web') || ss.getSheets()[0];
+    var prices = {};
+    ps.getDataRange().getValues().forEach(function(r, idx) {
+      if (idx === 0 || !r[0]) return;
+      var v = r[2];
+      if (typeof v !== 'number') {
+        var t = String(v).replace(/[^0-9,.]/g, '');
+        if (t.indexOf(',') !== -1) t = t.replace(/[.]/g, '').replace(',', '.');
+        else if (/^[0-9]{1,3}([.][0-9]{3})+$/.test(t)) t = t.replace(/[.]/g, '');
+        v = parseFloat(t);
+      }
+      if (v) prices[String(r[0])] = v;
+    });
+    var mp = [];
+    items.forEach(function(it) {
+      var q = Math.max(1, Math.min(50, parseInt(it.qty, 10) || 1));
+      var price = prices[String(it.id)] || parseFloat(it.price) || 0;
+      if (price > 0) mp.push({title: String(it.title || 'Producto').substring(0, 120), quantity: q, unit_price: price, currency_id: 'ARS'});
+    });
+    if (!mp.length) return out({ok:false, error:'Carrito vacio'});
+    var site = String(e.parameter.site || '');
+    if (site.indexOf('https://leoallfit.github.io/') !== 0) site = 'https://leoallfit.github.io/suplemento/';
+    var body = {items: mp, back_urls: {success: site, failure: site, pending: site}, auto_return: 'approved', statement_descriptor: 'ALLFIT', external_reference: 'AF-' + new Date().getTime()};
+    var r = UrlFetchApp.fetch('https://api.mercadopago.com/checkout/preferences', {method: 'post', contentType: 'application/json', headers: {Authorization: 'Bearer ' + token}, payload: JSON.stringify(body), muteHttpExceptions: true});
+    var j = {};
+    try { j = JSON.parse(r.getContentText()); } catch (err) {}
+    return out(j.init_point ? {ok:true, init_point:j.init_point} : {ok:false, error: j.message || 'Mercado Pago rechazo la solicitud'});
   }
 
   // ── Lista de precios ──────────────────────────────────
@@ -3098,6 +3135,42 @@
       .setMimeType(ContentService.MimeType.JSON);
   }
 
+  // Mercado Pago: crear el checkout del carrito (el token va en Propiedades del script, nunca en la web)
+  if (e && e.parameter && e.parameter.action === 'createPreference') {
+    var out = function(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); };
+    var token = PropertiesService.getScriptProperties().getProperty('MP_ACCESS_TOKEN');
+    if (!token) return out({ok:false, error:'Falta MP_ACCESS_TOKEN en las propiedades del script'});
+    var items = [];
+    try { items = JSON.parse(e.parameter.items || '[]'); } catch (err) {}
+    var ps = ss.getSheetByName('Precios') || ss.getSheetByName('Web') || ss.getSheets()[0];
+    var prices = {};
+    ps.getDataRange().getValues().forEach(function(r, idx) {
+      if (idx === 0 || !r[0]) return;
+      var v = r[2];
+      if (typeof v !== 'number') {
+        var t = String(v).replace(/[^0-9,.]/g, '');
+        if (t.indexOf(',') !== -1) t = t.replace(/[.]/g, '').replace(',', '.');
+        else if (/^[0-9]{1,3}([.][0-9]{3})+$/.test(t)) t = t.replace(/[.]/g, '');
+        v = parseFloat(t);
+      }
+      if (v) prices[String(r[0])] = v;
+    });
+    var mp = [];
+    items.forEach(function(it) {
+      var q = Math.max(1, Math.min(50, parseInt(it.qty, 10) || 1));
+      var price = prices[String(it.id)] || parseFloat(it.price) || 0;
+      if (price > 0) mp.push({title: String(it.title || 'Producto').substring(0, 120), quantity: q, unit_price: price, currency_id: 'ARS'});
+    });
+    if (!mp.length) return out({ok:false, error:'Carrito vacio'});
+    var site = String(e.parameter.site || '');
+    if (site.indexOf('https://leoallfit.github.io/') !== 0) site = 'https://leoallfit.github.io/suplemento/';
+    var body = {items: mp, back_urls: {success: site, failure: site, pending: site}, auto_return: 'approved', statement_descriptor: 'ALLFIT', external_reference: 'AF-' + new Date().getTime()};
+    var r = UrlFetchApp.fetch('https://api.mercadopago.com/checkout/preferences', {method: 'post', contentType: 'application/json', headers: {Authorization: 'Bearer ' + token}, payload: JSON.stringify(body), muteHttpExceptions: true});
+    var j = {};
+    try { j = JSON.parse(r.getContentText()); } catch (err) {}
+    return out(j.init_point ? {ok:true, init_point:j.init_point} : {ok:false, error: j.message || 'Mercado Pago rechazo la solicitud'});
+  }
+
   // Lista de precios
   var s = ss.getSheetByName('Precios') || ss.getSheetByName('Web') || ss.getSheets()[0];
   var d = s.getDataRange().getValues(), rows = [];
@@ -3460,6 +3533,14 @@
   const payMethod = 'cash';
   function unitPriceOf(i) { return i.price; }
   function cartTotalFor() { return cart.reduce((t, i) => t + i.price * i.qty, 0); }
+  (function () {
+    const q = new URLSearchParams(location.search);
+    if (q.get('collection_status') === 'approved' || q.get('status') === 'approved') {
+      localStorage.removeItem(CART_KEY);
+      history.replaceState(null, '', location.pathname);
+      setTimeout(() => toast('¡Pago aprobado! Gracias por tu compra', 'success'), 1500);
+    }
+  })();
   try {
     const _saved = localStorage.getItem(CART_KEY);
     if (_saved) cart = JSON.parse(_saved) || [];
@@ -3560,6 +3641,8 @@
       </div>
     `).join('');
     document.getElementById('cart-total-amount').textContent = formatPrice(cartTotalFor());
+    const mpBtn = document.getElementById('btn-mp');
+    if (mpBtn) mpBtn.style.display = (SITE_CONFIG && SITE_CONFIG.mp_enabled && SITE_CONFIG.sheets_url && cart.length) ? 'block' : 'none';
   }
 
   function changeQty(key, delta) {
@@ -3612,6 +3695,35 @@
     logOrderToSheet([...cart], total, customerName); // async, no bloquea
   }
 
+  async function payWithMercadoPago() {
+    const url = SITE_CONFIG.sheets_url;
+    if (!url || !cart.length) return;
+    const btn = document.getElementById('btn-mp');
+    const label = btn.innerHTML;
+    btn.disabled = true; btn.textContent = 'Abriendo Mercado Pago…';
+    try {
+      const items = cart.map(i => ({
+        id: i.id,
+        title: i.name + (i.flavor ? ' (' + i.flavor + ')' : '') + (i.size ? ' [' + i.size + ']' : ''),
+        qty: i.qty,
+        price: i.price
+      }));
+      const params = new URLSearchParams({ action: 'createPreference', items: JSON.stringify(items), site: location.origin + location.pathname });
+      const res = await fetch(url + '?' + params.toString());
+      const data = await res.json();
+      if (data && data.ok && data.init_point) {
+        const nameEl = document.getElementById('cart-customer-name');
+        await logOrderToSheet([...cart], cartTotalFor(), (nameEl && nameEl.value.trim()) || '', 'mp');
+        window.location.href = data.init_point;
+        return;
+      }
+      toast('No se pudo abrir Mercado Pago: ' + ((data && data.error) || 'error'), 'error');
+    } catch (e) {
+      toast('No se pudo conectar con Mercado Pago', 'error');
+    }
+    btn.disabled = false; btn.innerHTML = label;
+  }
+
   async function logOrderToSheet(cartItems, total, customerName, method) {
     const url = SITE_CONFIG.sheets_url;
     if (!url) return;
@@ -3622,7 +3734,7 @@
       const params = new URLSearchParams({
         action: 'newOrder',
         items: items,
-        total: formatPrice(total) + (method === 'card' ? ' (Tarjeta 3 cuotas)' : ''),
+        total: formatPrice(total) + (method === 'mp' ? ' (Mercado Pago)' : ''),
         cliente: customerName || ''
       });
       const res = await fetch(url + '?' + params.toString());
